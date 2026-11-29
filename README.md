@@ -9,4 +9,9 @@ Instrumentos incluidos:
 - [Compilación navegable Ley 400 / NSR-10](https://kmauqs.github.io/NSR-10/consolidado-ley-400-nsr10.html)
 - [Calculadora del espectro elástico A.2.6](https://kmauqs.github.io/NSR-10/espectro-diseno-nsr10.html)
 
+## Desarrollo y especificaciones
+
+El alcance funcional, el modelo de conocimiento estructural, las convenciones editoriales
+y el plan de verificación se encuentran en [docs/specs](docs/specs/README.md).
+
 ![Poster-EVALQUAKE-NSR10](https://github.com/Kmauqs/NSR-10/blob/main/Poster-EVALQUAKE-NSR10.jpeg)
