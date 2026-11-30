@@ -18,6 +18,9 @@
 - Apertura de PDF oficial.
 - Cambio de pestañas del lector consolidado.
 - Cálculo del espectro con valores límite y casos representativos.
+- Verificar el modo estándar A.2.6 con `Aa`/`Av` y el modo A.10.3.4 con `Ae`.
+- Confirmar que seguridad limitada desactive `R`, no produzca curvas reducidas y
+  muestre las restricciones de uso para edificaciones existentes.
 - Exportación o comparación de resultados, si se implementa.
 
 ## Pruebas de regresión

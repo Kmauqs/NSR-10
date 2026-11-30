@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>NEXUS CREATIO — Instrumentos técnicos NSR-10, Ley 400 y EVALQUAKE</title>
-  <meta name="description" content="Instrumentos técnicos de NEXUS CREATIO: compilación navegable de la Ley 400 y la NSR-10, calculadora del espectro elástico A.2.6, EVALQUAKE, informe del terremoto del 10 de agosto de 2026 y portal Geotechnical Toolbox de Ali Gheysari.">
-  <meta name="keywords" content="NSR-10, Ley 400, sismo resistente, Colombia, espectro elástico, A.2.6, EVALQUAKE, NEXUS CREATIO, Quindío">
+  <meta name="description" content="Instrumentos técnicos de NEXUS CREATIO: compilación navegable de la Ley 400 y la NSR-10, espectros A.2.6 y de seguridad limitada A.10.3, EVALQUAKE, informe del terremoto del 10 de agosto de 2026 y portal Geotechnical Toolbox de Ali Gheysari.">
+  <meta name="keywords" content="NSR-10, Ley 400, sismo resistente, Colombia, espectro elástico, A.2.6, A.10.3, seguridad limitada, Ae, EVALQUAKE, NEXUS CREATIO, Quindío">
+  <meta name="application-version" content="2026.11.30">
   <meta name="author" content="NEXUS CREATIO">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#003c7d">
@@ -17,11 +18,11 @@
   <meta property="og:site_name" content="NEXUS CREATIO — NSR-10">
   <meta property="og:url" content="https://kmauqs.github.io/NSR-10/">
   <meta property="og:title" content="NEXUS CREATIO — Instrumentos técnicos NSR-10">
-  <meta property="og:description" content="Compilación navegable de la Ley 400 y la NSR-10, espectro elástico A.2.6, EVALQUAKE, informe del sismo del 10 de agosto de 2026 y portal Geotechnical Toolbox.">
+  <meta property="og:description" content="Compilación navegable de la Ley 400 y la NSR-10, espectros A.2.6 y de seguridad limitada A.10.3, EVALQUAKE, informe del sismo del 10 de agosto de 2026 y portal Geotechnical Toolbox.">
   <meta property="og:image" content="https://kmauqs.github.io/NSR-10/Poster-EVALQUAKE-NSR10.jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NEXUS CREATIO — Instrumentos técnicos NSR-10">
-  <meta name="twitter:description" content="Compilación navegable de la Ley 400 y la NSR-10, espectro elástico A.2.6, EVALQUAKE, informe del sismo del 10 de agosto de 2026 y portal Geotechnical Toolbox.">
+  <meta name="twitter:description" content="Compilación navegable de la Ley 400 y la NSR-10, espectros A.2.6 y de seguridad limitada A.10.3, EVALQUAKE, informe del sismo del 10 de agosto de 2026 y portal Geotechnical Toolbox.">
   <meta name="twitter:image" content="https://kmauqs.github.io/NSR-10/Poster-EVALQUAKE-NSR10.jpeg">
   <script type="application/ld+json">
   {
@@ -347,7 +348,7 @@
 
       <section class="intro">
         <h2>Alcance</h2>
-        <p>Herramientas de consulta para el reglamento sismo resistente, la inspección de edificaciones, el cálculo del espectro elástico de diseño (NSR-10 A.2.6), el informe técnico del sismo del 10 de agosto de 2026 y un portal de calculadoras geotécnicas de código abierto.</p>
+        <p>Herramientas de consulta para el reglamento sismo resistente, la inspección de edificaciones, el cálculo de espectros de diseño (NSR-10 A.2.6 y seguridad limitada A.10.3.4), el informe técnico del sismo del 10 de agosto de 2026 y un portal de calculadoras geotécnicas de código abierto.</p>
       </section>
 
       <section class="frames" aria-label="Instrumentos">
@@ -399,12 +400,12 @@
           <div class="frame-head">
             <div class="frame-label">
               <small>Marco 04 · Amenaza y diseño</small>
-              <h3>Espectro elástico A.2.6</h3>
+              <h3>Espectros NSR-10 A.2.6 y A.10.3.4</h3>
             </div>
           </div>
           <div class="frame-body">
             <p class="caption">Calculadora — espectro elástico de aceleraciones y desplazamientos de diseño.</p>
-            <p>Genera el espectro elástico de diseño según el numeral A.2.6 de la NSR-10 a partir de Aa, Av (Apéndice A-4), Fa/Fv, coeficiente de importancia I y, cuando exista, microzonificación. Permite aplicar el coeficiente de disipación R y comparar con espectros del evento del 10 de agosto de 2026.</p>
+            <p>Genera el espectro elástico de diseño A.2.6 y permite seleccionar seguridad limitada A.10.3.4, que usa Ae en lugar de Aa y Av y no aplica R. Esta última opción se limita a evaluación e intervención de edificaciones existentes cuando A.10.9 lo permite. También compara con espectros del evento del 10 de agosto de 2026.</p>
             <p>Reutiliza la herramienta del informe Terremoto 2026 (§7): la lógica de cálculo y los datos se cargan por referencia, sin duplicar las fórmulas en este repositorio.</p>
             <a class="cta" href="espectro-diseno-nsr10.html">Abrir la calculadora <span>→</span></a>
           </div>
@@ -455,6 +456,7 @@
       <footer class="colophon">
         <strong>NEXUS CREATIO</strong><br>
         Armenia · Quindío · Colombia<br>
+        Versión 2026.11.30 · <a href="CHANGELOG.md">Registro de cambios</a><br>
         <a href="https://github.com/Kmauqs/NSR-10" target="_blank" rel="noopener noreferrer">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>

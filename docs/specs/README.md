@@ -5,6 +5,9 @@ Las especificaciones describen una herramienta de consulta y formación; no reem
 las publicaciones oficiales, los estudios profesionales ni el concepto firmado de
 profesionales habilitados.
 
+La versión del proyecto se registra en [`VERSION`](../../VERSION) con formato
+`YYYY.MM.DD`; las novedades se describen en el [registro de cambios](../../CHANGELOG.md).
+
 ## Índice
 
 - [Alcance y arquitectura](./PROJECT_OVERVIEW.md)
