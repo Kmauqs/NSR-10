@@ -394,6 +394,12 @@
             <select id="ch7-dept"></select>
             <label for="ch7-mun">Municipio</label>
             <select id="ch7-mun"></select>
+            <label for="ch7-safety-level">Nivel de amenaza para el espectro</label>
+            <select id="ch7-safety-level">
+              <option value="standard">Diseño — NSR-10 A.2.6</option>
+              <option value="limited">Seguridad limitada — NSR-10 A.10.3</option>
+            </select>
+            <p class="muted" id="ch7-safety-note"></p>
             <label for="ch7-uso">Grupo de uso (A.2.5) — coeficiente I</label>
             <select id="ch7-uso"></select>
             <label for="ch7-perfil">Tipo de perfil de suelo (tabla A.2.4-1)</label>
@@ -457,8 +463,37 @@
       var PUBLISHED = "https://kmauqs.github.io/TERREMOTO-2026/";
       var SIBLING = "../TERREMOTO-2026/";
       var params = new URLSearchParams(window.location.search);
+      var safetyLevel = params.get("safety") === "limited" ? "limited" : "standard";
       if (params.get("embed") === "1" || params.get("embed") === "true") {
         document.body.classList.add("embed");
+      }
+      var safetySelect = document.getElementById("ch7-safety-level");
+      var safetyNote = document.getElementById("ch7-safety-note");
+      if (safetySelect) {
+        safetySelect.value = safetyLevel;
+        if (safetyNote) {
+          safetyNote.textContent = safetyLevel === "limited"
+            ? "Solo para evaluación e intervención de edificaciones existentes cuando A.10.9 lo permite; no aplica a edificaciones nuevas. A.10.3.4 usa Ae en lugar de Aa y Av; los parámetros conservan esas etiquetas en la herramienta compartida. Este modo no aplica R."
+            : "El modo estándar usa Aa y Av del Apéndice A-4 conforme a A.2.6. Puede activar la reducción por R cuando corresponda.";
+        }
+        safetySelect.addEventListener("change", function () {
+          var nextUrl = new URL(window.location.href);
+          if (safetySelect.value === "limited") {
+            nextUrl.searchParams.set("safety", "limited");
+          } else {
+            nextUrl.searchParams.delete("safety");
+          }
+          [
+            ["dept", "ch7-dept"],
+            ["mun", "ch7-mun"],
+            ["uso", "ch7-uso"],
+            ["perfil", "ch7-perfil"]
+          ].forEach(function (entry) {
+            var field = document.getElementById(entry[1]);
+            if (field && field.value) nextUrl.searchParams.set(entry[0], field.value);
+          });
+          window.location.assign(nextUrl.href);
+        });
       }
       var baseParam = params.get("base");
       var candidates = baseParam ? [baseParam] : [PUBLISHED, SIBLING];
@@ -484,7 +519,24 @@
           if (typeof url === "string") {
             var rel = url.replace(/^\.\//, "");
             if (rel.indexOf("output/") === 0) {
-              return origFetch(baseAbs + rel, init);
+              return origFetch(baseAbs + rel, init).then(function (response) {
+                if (rel !== "output/data/municipios_nsr10.json" || safetyLevel !== "limited" || !response.ok) {
+                  return response;
+                }
+                return response.json().then(function (data) {
+                  data.municipios = data.municipios.map(function (municipio) {
+                    if (!Number.isFinite(municipio.Ae)) {
+                      throw new Error("Falta Ae para " + municipio.municipio + " en los datos municipales.");
+                    }
+                    return Object.assign({}, municipio, { Aa: municipio.Ae, Av: municipio.Ae });
+                  });
+                  return new Response(JSON.stringify(data), {
+                    status: response.status,
+                    statusText: response.statusText,
+                    headers: { "Content-Type": "application/json" }
+                  });
+                });
+              });
             }
           }
           return origFetch(input, init);
@@ -500,6 +552,40 @@
           s.onerror = function () { reject(new Error("No se pudo cargar " + src)); };
           document.body.appendChild(s);
         });
+      }
+
+      function restoreSelection() {
+        var savedDept = params.get("dept");
+        var savedMun = params.get("mun");
+        var attempts = 0;
+        if (!savedDept && !savedMun && !params.get("uso") && !params.get("perfil")) return;
+        var timer = window.setInterval(function () {
+          attempts += 1;
+          var deptSelect = document.getElementById("ch7-dept");
+          if (deptSelect && deptSelect.options.length > 1) {
+            window.clearInterval(timer);
+            if (savedDept && Array.prototype.some.call(deptSelect.options, function (option) { return option.value === savedDept; })) {
+              deptSelect.value = savedDept;
+              deptSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            var munSelect = document.getElementById("ch7-mun");
+            if (savedMun && munSelect && Array.prototype.some.call(munSelect.options, function (option) { return option.value === savedMun; })) {
+              munSelect.value = savedMun;
+              munSelect.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+            [["uso", "ch7-uso"], ["perfil", "ch7-perfil"]].forEach(function (entry) {
+              var value = params.get(entry[0]);
+              var field = document.getElementById(entry[1]);
+              if (value && field) {
+                field.value = value;
+                field.dispatchEvent(new Event("change", { bubbles: true }));
+              }
+            });
+          } else if (attempts >= 300) {
+            window.clearInterval(timer);
+            statusEl.textContent = "No se pudieron restaurar los parámetros de selección guardados.";
+          }
+        }, 50);
       }
 
       function probeJson(baseAbs) {
@@ -534,9 +620,25 @@
               "#herramienta-espectros\" target=\"_blank\" rel=\"noopener noreferrer\">" +
               baseAbs.replace(/\/$/, "") +
               "</a>.");
+            if (safetyLevel === "limited") {
+              var applyR = document.getElementById("ch7-apply-R");
+              var rInput = document.getElementById("ch7-R");
+              if (applyR) {
+                applyR.checked = false;
+                applyR.disabled = true;
+              }
+              if (rInput) rInput.disabled = true;
+            }
             return loadScript(baseAbs + "js/espectro-diseno-nsr10.js");
           })
-          .catch(function () {
+          .then(function () {
+            restoreSelection();
+          })
+          .catch(function (error) {
+            if (safetyLevel === "limited" && error && error.message && error.message.indexOf("Falta Ae") === 0) {
+              statusEl.textContent = "Error en los datos A.10.3: " + error.message;
+              return;
+            }
             tryBases(list, i + 1);
           });
       }

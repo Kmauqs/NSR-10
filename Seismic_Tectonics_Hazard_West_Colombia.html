@@ -1,0 +1,3033 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Evaluación Sísmica y Reforzamiento de Edificaciones de Concreto — ASCE 41-17 · ACI 369.1 · NSR-10</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-subtle: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fef3f2;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --band-fill: rgba(242, 183, 5, 0.16);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-bg: #edf7f2;
+      --warning: #785008;
+      --warning-bg: #fdf6e7;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.15rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.625rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Typography */
+    h1.title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose {
+      max-width: 68ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .prose strong { font-weight: 600; }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .figure-card .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Navigation Index Strip */
+    .toc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .toc-link {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container-high);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .toc-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Section Spacing */
+    section.dossier-section {
+      padding-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Asymmetric Split Grids */
+    .split-grid-asym {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-wide-chart {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Aside / Methodology Callouts */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box.highlight-gold {
+      border-top: 3px solid var(--primary-container);
+    }
+    .aside-box.alert-box {
+      border-top: 3px solid var(--data-4);
+      background: var(--error-bg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .aside-box.alert-box .aside-title {
+      color: var(--error);
+    }
+
+    /* Math Equations Container */
+    .formula-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+    .formula-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Buttons & Interactive Chips */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.6rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    button.btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    button.btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.9rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    button.btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    button.btn-chip {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      padding: 0.5rem 0.85rem;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    button.btn-chip:hover {
+      background: var(--surface-container-high);
+    }
+    button.btn-chip[aria-pressed="true"],
+    button.btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tags */
+    .tag-warm {
+      display: inline-block;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-slate {
+      display: inline-block;
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .tag-ok {
+      display: inline-block;
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+    .tag-warn {
+      display: inline-block;
+      background: var(--error-bg);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+
+    /* Form Controls */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .field-group input[type="number"],
+    .field-group input[type="text"],
+    .field-group select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--rounded);
+    }
+    .field-group select {
+      padding-right: 2rem;
+    }
+    .field-group input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.75rem 0.85rem;
+      white-space: nowrap;
+    }
+    table.dossier-table tbody td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.dossier-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Chart Containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+      margin-top: var(--space-sm);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0 0 0.2rem 0;
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Step List */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    /* Collapsible details */
+    details.method-details {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.method-details summary {
+      font-family: var(--font-body);
+      font-weight: 600;
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.method-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.method-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* SVG diagrams */
+    .svg-schematic {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface);
+    }
+    .svg-label-accent {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--secondary);
+    }
+    .svg-label-muted {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+    .svg-title {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+
+    /* Output Readout Strip */
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .readout-item .r-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .readout-item .r-val {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Status banner */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-banner.ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .status-banner.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-left: 4px solid var(--warning);
+    }
+    .status-banner.err {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-xl) 0 var(--space-lg) 0;
+      margin-top: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .split-grid-asym,
+      .split-grid-wide-chart {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .chart-box {
+        min-height: 290px;
+        height: 290px;
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-grid">
+
+  <!-- ==================== PORTADA / HEADER ==================== -->
+  <header>
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">INFORME TÉCNICO · INGENIERÍA SÍSMICA</span>
+        <span class="dossier-meta">ASCE 41-17 · ACI 369.1M-17 · ACI 562-19 · NSR-10 CAP. A.10</span>
+      </div>
+      <span class="dossier-meta">SISMO DE CHOCÓ 2026 · CENIZAS ALOFÁNICAS</span>
+    </div>
+
+    <h1 class="title">Evaluación de Vulnerabilidad y Reforzamiento Sísmico de Edificaciones de Concreto</h1>
+    <p class="standfirst">
+      Guía metodológica interactiva basada en desempeño: articulación entre la normativa internacional de rehabilitación sísmica y el Reglamento Colombiano NSR-10, con implementación en SAP2000 y calibración de señales sobre suelos volcánicos del Eje Cafetero.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="figure-card">
+        <span class="label-mono">Amenaza Sísmica BPOE</span>
+        <span class="value">BSE-1E / BSE-2E</span>
+        <p class="caption">Probabilidades de excedencia del 20% (Tr = 225 años) y 5% en 50 años (Tr = 975 años) para evaluación de existentes.</p>
+      </div>
+      <div class="figure-card">
+        <span class="label-mono">Factor de Conocimiento</span>
+        <span class="value">κ ∈ {0.75, 1.00}</span>
+        <p class="caption">Penalización por incertidumbre documental y de ensayos; equivalente conceptual a $\phi_c \cdot \phi_e$ en NSR-10 A.10.</p>
+      </div>
+      <div class="figure-card">
+        <span class="label-mono">Escalado Local Chocó 2026</span>
+        <span class="value">SF ≥ 1.0</span>
+        <p class="caption">Prohibición de desamplificación en señales reales sobre cenizas alofánicas de Armenia, preservando pulsos de velocidad.</p>
+      </div>
+      <div class="figure-card">
+        <span class="label-mono">Muestra Mínima NDP</span>
+        <span class="value">≥ 11 Registros</span>
+        <p class="caption">Evaluación estadística de la media en la banda $[0.2\,T_{\min}, 1.5\,T_{\max}]$ según ASCE 41-17 Sec. 7.4.4.</p>
+      </div>
+    </div>
+
+    <nav aria-label="Índice de secciones técnicas" class="toc-strip">
+      <a class="toc-link" href="#sec-01"><span class="index-num">01</span><span class="toc-text">Marco Normativo y Sismo Chocó 2026</span></a>
+      <a class="toc-link" href="#sec-02"><span class="index-num">02</span><span class="toc-text">Metodología Paso a Paso</span></a>
+      <a class="toc-link" href="#sec-03"><span class="index-num">03</span><span class="toc-text">Matriz Comparativa Normativa</span></a>
+      <a class="toc-link" href="#sec-04"><span class="index-num">04</span><span class="toc-text">Implementación en SAP2000</span></a>
+      <a class="toc-link" href="#sec-05"><span class="index-num">05</span><span class="toc-text">Análisis NDP y Señales Locales</span></a>
+      <a class="toc-link" href="#sec-06"><span class="index-num">06</span><span class="toc-text">Limitaciones Técnicas de SAP2000</span></a>
+    </nav>
+  </header>
+
+  <!-- ==================== SECCIÓN 01: MARCO NORMATIVO Y ALCANCE ==================== -->
+  <section id="sec-01" class="dossier-section">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECCIÓN 01</span>
+          <span class="dossier-meta">MARCO NORMATIVO Y ALCANCE REGIONAL</span>
+        </div>
+        <span class="dossier-meta">FEMA → ASCE 41 → ACI 369.1 / 562 · NSR-10</span>
+      </div>
+      <h2 class="section-title">Conjunto de normas aplicables ante la sismicidad del Eje Cafetero</h2>
+      <p class="prose">
+        La evaluación de estructuras existentes de concreto reforzado difiere fundamentalmente del diseño de edificaciones nuevas: exige cuantificar la capacidad remanente con base en materiales reales en sitio, detallamiento previo a códigos dúctiles modernos y nivel de incertidumbre constructiva. En el contexto del <strong>Sismo del Chocó 2026</strong> y de las fuentes sismogénicas de subducción intermedia del Pacífico (profundidades de 70 a 180 km, magnitudes típicas $5.5 - 7.5\,M_s$ e intensidades recurrentes $\ge \text{VII}$ MSK en la región) junto con fallas corticales activas sobre los depósitos cuaternarios del Abanico Quindío–Risaralda (como la Falla de Altagracia), la ingeniería local articula el Capítulo A.10 de la <strong>NSR-10</strong> con la metodología de desempeño de <strong>ASCE/SEI 41-17</strong>, <strong>ACI 369.1M-17</strong> y <strong>ACI 562-19</strong>.
+      </p>
+    </div>
+
+    <div class="split-grid-asym">
+      <div class="figure-card">
+        <span class="label-mono">Explorador de Códigos Aplicables</span>
+        <h3 class="sub-title">Alcance y vínculo entre estándares</h3>
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn-chip" id="btn-norm-asce" aria-pressed="true" onclick="selectNormCard('asce')">ASCE 41-17</button>
+          <button type="button" class="btn-chip" id="btn-norm-aci369" aria-pressed="false" onclick="selectNormCard('aci369')">ACI 369.1M-17</button>
+          <button type="button" class="btn-chip" id="btn-norm-aci562" aria-pressed="false" onclick="selectNormCard('aci562')">ACI 562-19</button>
+          <button type="button" class="btn-chip" id="btn-norm-nsr10" aria-pressed="false" onclick="selectNormCard('nsr10')">NSR-10 A.10</button>
+          <button type="button" class="btn-chip" id="btn-norm-fema" aria-pressed="false" onclick="selectNormCard('fema')">FEMA 273/356/547</button>
+        </div>
+        <div id="norm-detail-panel" class="aside-box" style="border-radius: var(--rounded);">
+          <span class="tag-warm" id="norm-tag">ESTÁNDAR PRINCIPAL DE DESEMPEÑO</span>
+          <h4 id="norm-title" style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.2rem;">ASCE/SEI 41-17 — Seismic Evaluation and Retrofit of Existing Buildings</h4>
+          <p id="norm-desc" style="margin: 0 0 var(--space-sm) 0;">Define el marco completo de evaluación en tres niveles (Tier 1 Screening, Tier 2 Deficiencia, Tier 3 Sistemático), los niveles de desempeño estructural (S-1 a S-5) y no estructural (N-A a N-D), los cuatro procedimientos de análisis (LSP, LDP, NSP, NDP) y los factores de confiabilidad $\gamma$ para acciones frágiles.</p>
+          <p id="norm-link" style="margin: 0; font-family: var(--font-label); font-size: 0.8rem; color: var(--secondary);">Articulación: En concreto reforzado, el Capítulo 10 remite a las formulaciones continuas calibradas de ACI 369.1M-17.</p>
+          <p style="margin: var(--space-xs) 0 0;"><a id="norm-pdf" href="Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF de ASCE/SEI 41-17 ↗</a></p>
+        </div>
+      </div>
+
+      <aside class="aside-box highlight-gold">
+        <p class="aside-title">Contexto Geodinámico: Armenia y Sismo de Chocó 2026</p>
+        <p style="margin: 0 0 var(--space-sm) 0; font-size: 0.94rem;">
+          Los estudios de zonificación geodinámica indicativa de Armenia (tras el sismo de 1999) dividen el área urbana en ocho zonas de respuesta sísmica controlada por depósitos de <strong>cenizas volcánicas alofánicas</strong> sobre secuencias fluviovolcánicas del Abanico Quindío–Risaralda.
+        </p>
+        <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+          <li><strong>Caracterización sismogénico:</strong> sismos corticales cercanos de periodo corto y eventos de subducción profundos (como el Sismo del Chocó 2026) ricos en energía de periodo intermedio.</li>
+          <li><strong>Amplificación estratigráfica:</strong> las cenizas alofánicas amplifican ordenadas espectrales en el rango $0.4\text{ s} - 1.5\text{ s}$, exigiendo espectros específicos de sitio y control estricto de escalado en NDP.</li>
+          <li><strong>Vulnerabilidad típica:</strong> edificaciones aporticadas de concreto previas a CCCSR-84 / NSR-98 con nudos sin estribos, empalmes cortos y presencia de mampostería de relleno no aislada.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 02: METODOLOGÍA PASO A PASO ==================== -->
+  <section id="sec-02" class="dossier-section">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECCIÓN 02</span>
+          <span class="dossier-meta">METODOLOGÍA PASO A PASO</span>
+        </div>
+        <span class="dossier-meta">OBJETIVOS · CONOCIMIENTO · MATERIALES · RIGIDEZ · BACKBONE</span>
+      </div>
+      <h2 class="section-title">Amenaza sísmica, Efectos de sitio y Curvas de capacidad</h2>
+      <p class="prose">
+        La evaluación sísmica sigue una secuencia estricta. Cada parámetro de entrada —amenaza, confiabilidad de planos y ensayos, resistencias esperadas o mínimas, rigideces agrietadas y límites de rotación— condiciona directamente si una acción se evalúa como dúctil o frágil.
+      </p>
+    </div>
+
+    <!-- Paso 1: Matriz interactiva de Objetivos de Desempeño -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">2.1</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Objetivos de Desempeño y Niveles de Amenaza (BPOE vs BPON vs NSR-10)</strong>
+        </div>
+        <span class="tag-slate">ASCE 41-17 CAP. 2 · ACI 562 SEC. 4.3.3</span>
+      </div>
+
+      <div class="control-grid" style="margin-bottom: var(--space-md);">
+        <div class="field-group">
+          <label for="sel-risk-cat">Categoría de Riesgo / Grupo de Uso</label>
+          <select id="sel-risk-cat" onchange="updatePerformanceMatrix()">
+            <option value="I-II">Categoría I y II (Uso Normal — Residencial / Oficinas)</option>
+            <option value="III">Categoría III (Alta Ocupación — Escuelas / Auditorios)</option>
+            <option value="IV">Categoría IV (Edificación Indispensable — Hospitales / Bomberos)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="sel-obj-type">Criterio de Objetivo Normativo</label>
+          <select id="sel-obj-type" onchange="updatePerformanceMatrix()">
+            <option value="BPOE">BPOE — Objetivo Básico para Edificaciones Existentes (ASCE 41)</option>
+            <option value="BPON">BPON — Equivalente a Edificaciones Nuevas (Tabla 2-3 ASCE 41)</option>
+            <option value="NSR10">NSR-10 Cap. A.10 — Intervención / Vulnerabilidad (Colombia)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="perf-matrix-output" class="card-grid-2">
+        <div class="aside-box" style="border-radius: var(--rounded);">
+          <span class="tag-warm" id="perf-h1-badge">BSE-1E · Tr ≈ 225 años (20%/50 años)</span>
+          <h4 id="perf-h1-title" style="margin: var(--space-xs) 0; font-family: var(--font-headline);">Seguridad de Vida (S-3) + No Estructural (N-C)</h4>
+          <p id="perf-h1-desc" style="margin: 0; font-size: 0.92rem;">Daño estructural significativo pero con margen contra colapso parcial o total; componentes no estructurales asegurados para evitar caída mortal en rutas de evacuación.</p>
+        </div>
+        <div class="aside-box" style="border-radius: var(--rounded);">
+          <span class="tag-slate" id="perf-h2-badge">BSE-2E · Tr ≈ 975 años (5%/50 años)</span>
+          <h4 id="perf-h2-title" style="margin: var(--space-xs) 0; font-family: var(--font-headline);">Prevención del Colapso (S-5) + Riesgos Reducidos (N-D)</h4>
+          <p id="perf-h2-desc" style="margin: 0; font-size: 0.92rem;">La edificación sufre daño severo y pérdida de rigidez lateral, pero conserva la estabilidad del sistema de cargas gravitacionales sin colapso.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paso 2 & 3: Factor de Conocimiento + Materiales -->
+    <div class="split-grid-asym">
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">2.2</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Evaluación del Factor de Conocimiento (κ) y $\phi_c \cdot \phi_e$</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.92rem; margin: 0 0 var(--space-md) 0;">
+          ASCE 41-17 (Sec. 6.2.4) y FEMA 273/356 reducen la capacidad de los componentes mediante $\kappa \in \{0.75, 1.00\}$. En NSR-10 A.10.2.2, la incertidumbre constructiva ($\phi_c$) y el deterioro físico ($\phi_e$) cumplen una función equivalente.
+        </p>
+
+        <div class="control-grid" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label for="sel-docs">Documentación As-Built</label>
+            <select id="sel-docs" onchange="calcKnowledgeFactor()">
+              <option value="full">Planos estructurales completos + verificación en sitio</option>
+              <option value="survey">Sin planos, pero levantamiento exhaustivo (END + regatas)</option>
+              <option value="partial">Planos incompletos o levantamiento parcial</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sel-cv">Ensayos de Núcleos y Acero</label>
+            <select id="sel-cv" onchange="calcKnowledgeFactor()">
+              <option value="lowcv">Ensayos extensivos con CV ≤ 20%</option>
+              <option value="highcv">Ensayos realizados con CV &gt; 20%</option>
+              <option value="default">Valores por defecto según época (sin núcleos)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sel-cond">Estado Físico / Deterioro (NSR-10 $\phi_e$)</label>
+            <select id="sel-cond" onchange="calcKnowledgeFactor()">
+              <option value="good">Bueno — Sin corrosión ni fisuración previa (φ_e = 1.00)</option>
+              <option value="fair">Regular — Fisuración moderada / humedad localizada (φ_e = 0.90)</option>
+              <option value="poor">Deficiente — Corrosión severa / daño previo (φ_e = 0.75)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="kappa-result" class="readout-strip">
+          <div class="readout-item">
+            <span class="r-label">ASCE 41 Factor κ</span>
+            <span class="r-val" id="out-kappa">1.00</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-label">Nivel Conocimiento</span>
+            <span class="r-val" id="out-klevel" style="font-size: 0.95rem;">Comprensivo</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-label">Producto NSR-10 φc·φe</span>
+            <span class="r-val" id="out-phice">1.00</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-label">Apto para NSP / NDP</span>
+            <span class="r-val" id="out-nl-ok" style="font-size: 0.95rem; color: var(--positive);">Sí (Requerido)</span>
+          </div>
+        </div>
+        <p id="kappa-note" style="margin: var(--space-sm) 0 0 0; font-size: 0.85rem; color: var(--on-surface-variant);">
+          Conocimiento comprensivo: se permiten análisis lineales y no lineales sin penalización por incertidumbre ($\kappa = 1.00$).
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">2.3</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Materiales Esperados vs Límite Inferior y Tipo de Acción</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.92rem; margin: 0 0 var(--space-sm) 0;">
+          Según <strong>ACI 369.1M-17 Sec. 2.2.3.2 y 2.2.4.2</strong>, la extracción de núcleos debe ir precedida de localización no destructiva del acero para evitar cortar barras y rellenarse con mortero sin retracción. Si el coeficiente de variación supera el 20% ($CV > 20\%$), la resistencia esperada del concreto se limita a $\bar{f}_c - 1\sigma$.
+        </p>
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Tipo de Acción</th>
+                <th>Propiedad Material</th>
+                <th>Ecuación de Verificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Controlada por Deformación (Dúctil)</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">Flexión en vigas, columnas con baja carga axial, muros esbeltos</span></td>
+                <td>Esperada ($f_{cE}, f_{yE}$)<br><span class="tag-ok">Media real</span></td>
+                <td>No lineal: $\theta_p \le \theta_{\text{acept}}$<br>Lineal: $Q_{UD} \le m\,\kappa\,Q_{CE}$</td>
+              </tr>
+              <tr>
+                <td><strong>Controlada por Fuerza (Frágil)</strong><br><span style="font-size:0.8rem; color:var(--on-surface-variant);">Cortante en columnas/muros/nudos, compresión axial alta, anclaje</span></td>
+                <td>Límite Inferior ($f_{cL}, f_{yL}$)<br><span class="tag-warn">Media − 1σ o nominal</span></td>
+                <td>Lineal: $Q_{UF} \le \kappa\,Q_{CL}$<br>No lineal: $\gamma \cdot Q_{UF} \le \kappa\,Q_{CL}$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin: var(--space-sm) 0 0 0; font-size: 0.84rem; color: var(--on-surface-variant);">
+          Nota ASCE 41-17 C7.5.3.2.3: El factor $\gamma$ en análisis no lineales busca garantizar una confiabilidad del 90% cuando acciones dúctiles transfieren fuerzas hacia acciones frágiles.
+        </p>
+      </div>
+    </div>
+
+    <!-- Paso 4 & 5: Selector de Método de Análisis y Rigideces Efectivas -->
+    <div class="split-grid-wide-chart">
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">2.4</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Selector de Método de Análisis</strong>
+          </div>
+        </div>
+        <div class="control-grid" style="margin-bottom: var(--space-md);">
+          <div class="field-group">
+            <label for="sel-dcr">Máximo DCR Lineal ($Q_{UD}/Q_{CE}$)</label>
+            <select id="sel-dcr" onchange="selectAnalysisMethod()">
+              <option value="low">DCR ≤ 2.0 en todos los elementos primarios</option>
+              <option value="high">DCR &gt; 2.0 o distribución irregular de inelasticidad</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="sel-reg">Regularidad y Modos Superiores</label>
+            <select id="sel-reg" onchange="selectAnalysisMethod()">
+              <option value="regular">Edificio regular, masa modo 1 ≥ 75%</option>
+              <option value="irregular">Irregularidad en altura/torsión o modos altos relevantes</option>
+            </select>
+          </div>
+        </div>
+        <div id="method-rec-box" class="aside-box highlight-gold" style="border-radius: var(--rounded);">
+          <span class="tag-warm" id="method-badge">LSP / LDP PERMITIDOS</span>
+          <h4 id="method-title" style="margin: var(--space-xs) 0; font-family: var(--font-headline);">Procedimiento Estático Lineal (LSP) o Dinámico Lineal (LDP)</h4>
+          <p id="method-desc" style="margin: 0; font-size: 0.9rem;">Con $DCR \le 2.0$ y estructura regular dominada por el primer modo, los métodos lineales predicen adecuadamente la distribución de demandas sísmicas (ASCE 41-17 Sec. 7.3.1).</p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">2.5</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Modificadores de Rigidez Efectiva Agrietada ($E_c I_{\text{eff}}$)</strong>
+          </div>
+          <span class="tag-slate">ASCE 41-17 TABLA 10-5 · ACI 369.1</span>
+        </div>
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Elemento Estructural</th>
+                <th>Rigidez Flexional ($E_c I_{\text{eff}}$)</th>
+                <th>Cortante / Axial</th>
+                <th>Nota Técnica (ACI 369.1 C3.1.2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vigas no preesforzadas</strong></td>
+                <td class="num-cell">$0.3\,E_c I_g$ – $0.5\,E_c I_g$</td>
+                <td class="num-cell">$0.4\,E_c A_w$ / —</td>
+                <td>En vigas T, $I_g \approx 2\,I_{\text{alma}}$ o ancho efectivo ACI 318.</td>
+              </tr>
+              <tr>
+                <td><strong>Columnas ($P \ge 0.5 A_g f'_c$)</strong></td>
+                <td class="num-cell">$0.7\,E_c I_g$</td>
+                <td class="num-cell">$0.4\,E_c A_w$ / $E_c A_g$</td>
+                <td>Alta compresión retrasa el agrietamiento por flexión.</td>
+              </tr>
+              <tr>
+                <td><strong>Columnas ($P \le 0.1 A_g f'_c$ o T)</strong></td>
+                <td class="num-cell">$0.3\,E_c I_g$ (0.5 en FEMA 356)</td>
+                <td class="num-cell">$0.4\,E_c A_w$ / $E_s A_s$ (T)</td>
+                <td>Deslizamiento de barras (*bar slip*) aporta hasta 50% de $\Delta_y$.</td>
+              </tr>
+              <tr>
+                <td><strong>Muros estructurales</strong></td>
+                <td class="num-cell">$0.5\,E_c I_g$ (agriet.) · $0.8\,E_c I_g$ (no agriet.)</td>
+                <td class="num-cell">$0.4\,E_c A_w$ / $E_c A_g$</td>
+                <td>Compatible con análisis de fibras en rango $0.15 - 0.5\,E_c I_g$.</td>
+              </tr>
+              <tr>
+                <td><strong>Losas planas (Ancho efectivo)</strong></td>
+                <td class="num-cell">$\beta_{\text{eff}} = 1/3$ sobre $b_{\text{eff}}$</td>
+                <td class="num-cell">$0.4\,E_c A_g$ / —</td>
+                <td>$b_{\text{eff}} = 2c_1 + l_1/3$ (int.), $c_1 + l_1/6$ (ext.).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paso 6: Curva Backbone Generalizada Interactiva -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">2.6</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Curva Backbone Generalizada y Criterios de Aceptación (ACI 369.1-17)</strong>
+        </div>
+        <span class="tag-warm">PARÁMETROS PLÁSTICOS a, b, c · IO / LS / CP</span>
+      </div>
+
+      <div class="split-grid-wide-chart">
+        <div>
+          <p style="font-size: 0.92rem; margin: 0 0 var(--space-sm) 0;">
+            Ajuste los parámetros adimensionales de una columna de concreto controlada por flexión (sin falla de empalme) para calcular en tiempo real los parámetros de modelación $a_{CE}, b_{CE}, c_{CE}$ y los umbrales de rotación plástica según <strong>ACI 369.1M-17 Tabla 8</strong>:
+          </p>
+          <div class="formula-block">
+            $$a_{CE} = \left(0.042 - 0.043\frac{N_{UD}}{A_g f_{cE}} + 0.63\rho_t - 0.023\frac{V_{yE}}{V_{Col0E}}\right) \ge 0$$
+            $$c_{CE} = 0.24 - 0.4\frac{N_{UD}}{A_g f_{cE}} \ge 0 \qquad \text{IO} = 0.15\,a_{CE} \le 0.005 \qquad \text{LS} = 0.5\,b_{CE} \qquad \text{CP} = 0.7\,b_{CE}$$
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label for="rng-axial">Carga Axial $N_{UD}/(A_g f_{cE})$ <span id="lbl-axial">0.15</span></label>
+              <input type="range" id="rng-axial" min="0.00" max="0.50" step="0.01" value="0.15" oninput="updateBackbone()">
+            </div>
+            <div class="field-group">
+              <label for="rng-rhot">Cuantía Transversal $\rho_t$ <span id="lbl-rhot">0.006</span></label>
+              <input type="range" id="rng-rhot" min="0.001" max="0.015" step="0.001" value="0.006" oninput="updateBackbone()">
+            </div>
+            <div class="field-group">
+              <label for="rng-vratio">Relación Cortante $V_{yE}/V_{Col0E}$ <span id="lbl-vratio">0.35</span></label>
+              <input type="range" id="rng-vratio" min="0.10" max="1.00" step="0.05" value="0.35" oninput="updateBackbone()">
+            </div>
+          </div>
+
+          <div class="readout-strip" style="margin-top: var(--space-md);">
+            <div class="readout-item">
+              <span class="r-label">Parámetro a_CE</span>
+              <span class="r-val" id="bb-a">0.031 rad</span>
+            </div>
+            <div class="readout-item">
+              <span class="r-label">Parámetro b_CE</span>
+              <span class="r-val" id="bb-b">0.052 rad</span>
+            </div>
+            <div class="readout-item">
+              <span class="r-label">Residual c_CE</span>
+              <span class="r-val" id="bb-c">0.180</span>
+            </div>
+            <div class="readout-item">
+              <span class="r-label">IO / LS / CP (rad)</span>
+              <span class="r-val" id="bb-iolscp" style="font-size: 0.88rem;">0.0047 / 0.026 / 0.036</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="chart-title">Esquema Dinámico Fuerza-Rotación Plástica ($Q/Q_y$ vs $\theta_p$)</h4>
+          <p class="chart-subtitle">Curva Backbone Tipo Fig. 1(a) ACI 369.1-17 con límites de desempeño IO, LS y CP</p>
+          <div class="chart-box">
+            <canvas id="chart-backbone"></canvas>
+          </div>
+          <p class="chart-source">Fuente: ACI 369.1M-17 Sec. 7.2.2.2 y Tabla 8 (columnas rectangulares con $f_{ytE}/f_{cE} \approx 15$).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 03: MATRIZ COMPARATIVA ==================== -->
+  <section id="sec-03" class="dossier-section">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECCIÓN 03</span>
+          <span class="dossier-meta">MATRIZ COMPARATIVA DE PARÁMETROS</span>
+        </div>
+        <span class="dossier-meta">NAVEGABLE · FILTRABLE · CINCO REFERENCIAS</span>
+      </div>
+      <h2 class="section-title">Diferencias críticas entre ASCE 41-17, ACI 369.1-17, ACI 562-19, NSR-10 y FEMA</h2>
+      <p class="prose">
+        Aunque convergen en la filosofía de desempeño, las normas presentan diferencias clave en el tratamiento de los factores de incertidumbre, las rigideces agrietadas y las ecuaciones de deformación plástica. Filtre por dominio técnico o busque un parámetro específico.
+      </p>
+    </div>
+
+    <div class="figure-card">
+      <div class="control-grid" style="margin-bottom: var(--space-md);">
+        <div class="field-group">
+          <label for="inp-matrix-search">Buscar parámetro o término</label>
+          <input type="text" id="inp-matrix-search" placeholder="Ej: kappa, deriva, cortante, 0.5 EcIg, mampostería…" oninput="filterNormMatrix()">
+        </div>
+        <div class="field-group">
+          <label for="sel-matrix-cat">Categoría técnica</label>
+          <select id="sel-matrix-cat" onchange="filterNormMatrix()">
+            <option value="all">Todas las categorías (12 parámetros)</option>
+            <option value="amenaza">Objetivos y Amenaza</option>
+            <option value="conocimiento">Conocimiento y Materiales</option>
+            <option value="rigidez">Rigidez Efectiva</option>
+            <option value="backbone">Backbone, Factores m y Aceptación</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dossier-table" id="norm-matrix-table">
+          <thead>
+            <tr>
+              <th>Parámetro</th>
+              <th>ASCE 41-17</th>
+              <th>ACI 369.1M-17</th>
+              <th>ACI 562-19</th>
+              <th>NSR-10 (Cap. A.10 / A.12)</th>
+              <th>FEMA 273 / 356</th>
+            </tr>
+          </thead>
+          <tbody id="norm-matrix-body">
+          </tbody>
+        </table>
+      </div>
+      <p id="matrix-count-msg" class="chart-source">Mostrando 12 de 12 parámetros comparados.</p>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 04: SAP2000 Y RÓTULAS PLÁSTICAS ==================== -->
+  <section id="sec-04" class="dossier-section">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECCIÓN 04</span>
+          <span class="dossier-meta">IMPLEMENTACIÓN EN SAP2000</span>
+        </div>
+        <span class="dossier-meta">RÓTULAS · TAKEDA · PUSHOVER · FACTORES m</span>
+      </div>
+      <h2 class="section-title">Modelación de rótulas plásticas, histéresis de Takeda, Pushover y factores m</h2>
+      <p class="prose">
+        La transición desde las ecuaciones normativas hacia un modelo numérico ejecutable en SAP2000 exige definir si las rótulas serán automáticas o calibradas por sección ($M-\phi \to M-\theta_p$), seleccionar la regla histerética adecuada para ciclos sísmicos y controlar la convergencia de la rama descendente.
+      </p>
+    </div>
+
+    <!-- 4.1 Auto vs User-Defined Hinges + Calculadora Lp -->
+    <div class="split-grid-asym">
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">4.1</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Auto Hinges vs User-Defined Hinges ($M-\phi \to M-\theta_p$)</strong>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom: var(--space-md);">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Auto Hinges (SAP2000)</th>
+                <th>User-Defined Hinges ($M-\phi$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Base de cálculo</strong></td>
+                <td>Tablas integradas ASCE 41 / FEMA 356.</td>
+                <td>Análisis sección-fibra ($M-\phi$) con confinamiento Mander y acero real.</td>
+              </tr>
+              <tr>
+                <td><strong>Transformación</strong></td>
+                <td>Interna en rotaciones o desplazamientos normalizados.</td>
+                <td>Integración explícita sobre longitud de rótula plástica $L_p$: $\theta_p = (\phi - \phi_y) L_p$.</td>
+              </tr>
+              <tr>
+                <td><strong>Cuándo usar</strong></td>
+                <td>Evaluación preliminar rápida en secciones simétricas estándar.</td>
+                <td>Reforzamiento (encamisados/FRP), secciones T/asimétricas o control fino de ductilidad.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-block">
+          $$L_p = 0.08\,L + 0.022\,f_{ye}\,d_b \ge 0.044\,f_{ye}\,d_b \qquad \theta_p = (\phi - \phi_y)\,L_p$$
+          <span class="formula-caption">Expresión de Paulay &amp; Priestley (1992) con $L$ = luz de corte ($M/V$ en mm), $f_{ye}$ en MPa y $d_b$ en mm.</span>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">CALC</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Calculadora de Longitud $L_p$ y Rotación Plástica $\theta_{pu}$</strong>
+          </div>
+        </div>
+        <div class="control-grid">
+          <div class="field-group">
+            <label for="inp-lp-L">Luz de corte $L = M/V$ (mm)</label>
+            <input type="number" id="inp-lp-L" min="500" max="6000" step="100" value="2200" oninput="calcPlasticHinge()">
+          </div>
+          <div class="field-group">
+            <label for="inp-lp-fye">Fluencia esperada $f_{ye}$ (MPa)</label>
+            <input type="number" id="inp-lp-fye" min="240" max="600" step="10" value="460" oninput="calcPlasticHinge()">
+          </div>
+          <div class="field-group">
+            <label for="inp-lp-db">Diámetro barra $d_b$ (mm)</label>
+            <input type="number" id="inp-lp-db" min="10" max="36" step="1" value="19" oninput="calcPlasticHinge()">
+          </div>
+          <div class="field-group">
+            <label for="inp-lp-phiy">Curvatura fluencia $\phi_y$ (rad/m)</label>
+            <input type="number" id="inp-lp-phiy" min="0.001" max="0.05" step="0.001" value="0.008" oninput="calcPlasticHinge()">
+          </div>
+          <div class="field-group">
+            <label for="inp-lp-phiu">Curvatura última $\phi_u$ (rad/m)</label>
+            <input type="number" id="inp-lp-phiu" min="0.01" max="0.25" step="0.005" value="0.075" oninput="calcPlasticHinge()">
+          </div>
+        </div>
+
+        <div class="readout-strip" style="margin-top: var(--space-md);">
+          <div class="readout-item">
+            <span class="r-label">L_p (Paulay-Priestley)</span>
+            <span class="r-val" id="out-lp-val">368 mm</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-label">L_p mínimo (bar slip)</span>
+            <span class="r-val" id="out-lp-min">385 mm</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-label">L_p Adoptado</span>
+            <span class="r-val" id="out-lp-adopt" style="color: var(--secondary);">385 mm</span>
+          </div>
+          <div class="readout-item">
+            <span class="r-label">Rotación plástica θ_pu</span>
+            <span class="r-val" id="out-thetap">0.0258 rad</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.2 Modelo Histerético de Takeda -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">4.2</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Modelo Histerético de Takeda en SAP2000: Degradación de Rigidez</strong>
+        </div>
+        <span class="tag-slate">HISTÉRESIS DE CONCRETO REFORZADO</span>
+      </div>
+
+      <div class="split-grid-wide-chart">
+        <div>
+          <p style="font-size: 0.92rem; margin: 0 0 var(--space-sm) 0;">
+            Para capturar la degradación progresiva de la rigidez de descarga tras superar el agrietamiento y la fluencia en ciclos alternados, SAP2000 implementa la regla modificada de Takeda. La rigidez de descarga $k_u$ decae potencialmente con la ductilidad máxima alcanzada $d_m / d_y$:
+          </p>
+          <div class="formula-block">
+            $$k_u = k_0 \left(\frac{d_y}{d_m}\right)^{\alpha}$$
+            <span class="formula-caption">$k_0$: rigidez inicial elástica; $d_y$: deformación de fluencia; $d_m$: deformación pico previa; $\alpha \in [0, 0.5]$ controla la descarga y $\beta \in [0, 1]$ controla la recarga hacia el punto pico opuesto.</span>
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label for="rng-alpha">Exponente descarga $\alpha$ <span id="lbl-alpha">0.40</span></label>
+              <input type="range" id="rng-alpha" min="0.00" max="0.60" step="0.05" value="0.40" oninput="updateTakeda()">
+            </div>
+            <div class="field-group">
+              <label for="rng-beta">Factor recarga $\beta$ <span id="lbl-beta">0.20</span></label>
+              <input type="range" id="rng-beta" min="0.00" max="1.00" step="0.05" value="0.20" oninput="updateTakeda()">
+            </div>
+            <div class="field-group">
+              <label for="rng-mu">Ductilidad pico $\mu = d_m/d_y$ <span id="lbl-mu">4.0</span></label>
+              <input type="range" id="rng-mu" min="1.5" max="6.0" step="0.5" value="4.0" oninput="updateTakeda()">
+            </div>
+          </div>
+
+          <div class="readout-strip" style="margin-top: var(--space-md);">
+            <div class="readout-item">
+              <span class="r-label">Rigidez descarga $k_u / k_0$</span>
+              <span class="r-val" id="out-ku-ratio">0.574</span>
+            </div>
+            <div class="readout-item">
+              <span class="r-label">Reducción de rigidez</span>
+              <span class="r-val" id="out-ku-loss">−42.6%</span>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin: var(--space-sm) 0 0 0;">
+            Configuración en SAP2000: <em>Define &gt; Section Properties &gt; Hinge Properties &gt; Hysteresis Type: Takeda</em> (recomendado $\alpha \approx 0.4$ para concreto reforzado convencional; en NDP con fibras, la degradación de rigidez emerge del modelo constitutivo concreto/acero).
+          </p>
+        </div>
+
+        <div>
+          <h4 class="chart-title">Simulación de Lazo Histerético: Takeda vs Elastoplástico Ideal</h4>
+          <p class="chart-subtitle">Fuerza normalizada ($Q/Q_y$) vs Ductilidad ($d/d_y$) — ciclo inelástico completo</p>
+          <div class="chart-box">
+            <canvas id="chart-takeda"></canvas>
+          </div>
+          <p class="chart-source">Modelo Takeda (línea petrol) frente a referencia elastoplástica sin degradación (gris de contexto).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.3 Pushover Step-by-Step + Target Displacement -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">4.3</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Análisis Pushover (NSP) en SAP2000 y Desplazamiento Objetivo $\delta_t$</strong>
+        </div>
+        <span class="tag-warm">ASCE 41-17 EC. (7-28) · CONTROL POR DESPLAZAMIENTO</span>
+      </div>
+
+      <div class="split-grid-wide-chart">
+        <div>
+          <ol class="step-list" style="margin-bottom: var(--space-md);">
+            <li class="step-item">
+              <div class="step-badge">01</div>
+              <div>
+                <strong>Caso Gravitacional <code>GRAV_NL</code>:</strong> Carga $Q_G = 1.0\,D + 0.25\,L$, análisis <em>Nonlinear Static</em> desde estado cero con $P-\Delta$ activado.
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-badge">02</div>
+              <div>
+                <strong>Caso Lateral <code>PUSHOVER_X / Y</code>:</strong> <em>Continue from State at End of <code>GRAV_NL</code></em>; patrón modal ($\Phi_1$) y patrón uniforme; <em>Load Application: Displacement Control</em> sobre nodo maestro de cubierta; guardar múltiples estados.
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-badge">03</div>
+              <div>
+                <strong>Suavizado C–D en SAP2000:</strong> Sustituir la caída vertical estricta C–D por una rama con pequeño incremento de rotación ($\Delta\theta_{CD} \approx 0.05\,a_{CE}$ a $0.10\,a_{CE}$) para evitar rigidez tangente negativa infinita y divergencia del solver.
+              </div>
+            </li>
+          </ol>
+
+          <div class="formula-block">
+            $$\delta_t = C_0 \, C_1 \, C_2 \, S_a \left(\frac{T_e}{2\pi}\right)^2 g$$
+            <span class="formula-caption">ASCE 41-17 Ec. (7-28): $C_0$ relaciona SDOF a techo MDOF; $C_1$ corrige ductilidad en periodos cortos; $C_2$ incorpora efecto de deterioro/pinching histerético.</span>
+          </div>
+
+          <div class="control-grid" style="margin-top: var(--space-md);">
+            <div class="field-group">
+              <label for="inp-po-te">Periodo efectivo $T_e$ (s)</label>
+              <input type="number" id="inp-po-te" min="0.15" max="3.0" step="0.05" value="0.85" oninput="updatePushover()">
+            </div>
+            <div class="field-group">
+              <label for="inp-po-sa">Aceleración $S_a(T_e)$ (g)</label>
+              <input type="number" id="inp-po-sa" min="0.05" max="1.80" step="0.05" value="0.55" oninput="updatePushover()">
+            </div>
+            <div class="field-group">
+              <label for="inp-po-c0">Factor $C_0$</label>
+              <input type="number" id="inp-po-c0" min="1.0" max="1.5" step="0.05" value="1.30" oninput="updatePushover()">
+            </div>
+            <div class="field-group">
+              <label for="inp-po-c1">Factor $C_1$</label>
+              <input type="number" id="inp-po-c1" min="1.0" max="1.8" step="0.05" value="1.05" oninput="updatePushover()">
+            </div>
+            <div class="field-group">
+              <label for="inp-po-c2">Factor $C_2$</label>
+              <input type="number" id="inp-po-c2" min="1.0" max="1.5" step="0.05" value="1.10" oninput="updatePushover()">
+            </div>
+            <div class="field-group">
+              <label for="inp-po-h">Altura edificio $H_n$ (m)</label>
+              <input type="number" id="inp-po-h" min="3" max="60" step="1" value="18" oninput="updatePushover()">
+            </div>
+          </div>
+
+          <div class="readout-strip" style="margin-top: var(--space-md);">
+            <div class="readout-item">
+              <span class="r-label">Desplazamiento Objetivo δ_t</span>
+              <span class="r-val" id="out-deltat" style="color: var(--secondary);">0.148 m</span>
+            </div>
+            <div class="readout-item">
+              <span class="r-label">Deriva global δ_t / H_n</span>
+              <span class="r-val" id="out-global-drift">0.82%</span>
+            </div>
+            <div class="readout-item">
+              <span class="r-label">Estado Pushover</span>
+              <span class="r-val" id="out-po-state" style="font-size: 0.92rem; color: var(--positive);">Rango Dúctil Estable</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="chart-title">Curva de Capacidad Pushover e Idealización Bilineal vs $\delta_t$</h4>
+          <p class="chart-subtitle">Cortante basal normalizado ($V/W$) vs Desplazamiento de techo ($\delta$, m)</p>
+          <div class="chart-box">
+            <canvas id="chart-pushover"></canvas>
+          </div>
+          <p class="chart-source">Nota: Para la verificación en SAP2000, las rotaciones plásticas en el paso correspondiente a $\delta_t$ (y $1.0\,\delta_t$) se comparan contra IO, LS y CP.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.4 Factores m de ductilidad para análisis lineal -->
+    <div class="split-grid-asym">
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">4.4</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Factores $m$ de Ductilidad y Criterio $DCR \le m$</strong>
+          </div>
+        </div>
+        <p style="font-size: 0.92rem; margin: 0 0 var(--space-sm) 0;">
+          En los procedimientos lineales (LSP y LDP), los factores $m$ representan la capacidad de demanda elástica aparente que un componente dúctil puede absorber antes de alcanzar su límite de deformación inelástica para el nivel de desempeño seleccionado (FEMA 273 Sec. 2.13 / ASCE 41-17):
+        </p>
+        <div class="formula-block">
+          $$m = 0.75 \left(\frac{\Delta_{\text{aceptación}}}{\Delta_y}\right) \qquad\text{Verificación: }\quad DCR = \frac{Q_{UD}}{Q_{CE}} \le m \cdot \kappa$$
+        </div>
+        <p style="font-size: 0.9rem; margin: var(--space-sm) 0 0 0; color: var(--on-surface-variant);">
+          Si algún componente primario supera $m \cdot \kappa$ o exhibe $DCR &gt; 2.0$ de forma heterogénea (riesgo de piso blando o torsión inelástica), se invalida el análisis lineal y debe migrarse a NSP o NDP.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <span class="label-mono">Parámetros Determinantes en Columnas de Concreto</span>
+        <h3 class="sub-title">Variables de entrada para $m$ y rotaciones (ACI 369.1-17)</h3>
+        <div class="table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Parámetro Adimensional</th>
+                <th>Definición</th>
+                <th>Efecto sobre Ductilidad ($m, a, b$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-cell">$\dfrac{N_{UD}}{A_g f_{cE}}$</td>
+                <td>Relación de carga axial gravitacional + sísmica</td>
+                <td>Al aumentar la compresión axial, cae drásticamente $a_{CE}$, $b_{CE}$ y el factor $m$.</td>
+              </tr>
+              <tr>
+                <td class="num-cell">$\rho_t = \dfrac{A_v}{b_w s}$</td>
+                <td>Cuantía volumétrica/área de refuerzo transversal</td>
+                <td>Mayor confinamiento incrementa $+0.63\rho_t$ en $a_{CE}$ y eleva $m$ (ej. C vs NC).</td>
+              </tr>
+              <tr>
+                <td class="num-cell">$\dfrac{V_{yE}}{V_{Col0E}}$</td>
+                <td>Demanda cortante asociada a fluencia vs resistencia a cortante</td>
+                <td>Cuando supera $0.6 - 1.0$, la columna pasa de control por flexión a falla frágil por cortante ($m$ no aplica).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 05: ANÁLISIS NDP Y SEÑALES LOCALES ==================== -->
+  <section id="sec-05" class="dossier-section">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECCIÓN 05</span>
+          <span class="dossier-meta">ANÁLISIS DINÁMICO NO LINEAL (NDP) · ARMENIA</span>
+        </div>
+        <span class="dossier-meta">BANDA DE ESCALADO · CENIZAS ALOFÁNICAS · REGLA 11 REGISTROS</span>
+      </div>
+      <h2 class="section-title">Time-History No Lineal (NDP) y escalado de señales locales del Sismo de Chocó 2026</h2>
+      <p class="prose">
+        Cuando existen modos superiores significativos, irregularidades en planta o altura o degradación cíclica severa, el Análisis Dinámico No Lineal (NDP) es el método de mayor fidelidad. Sin embargo, su validez en ciudades como Armenia depende críticamente de cómo se seleccionan y escalan los acelerogramas sobre depósitos de <strong>cenizas alofánicas</strong>.
+      </p>
+    </div>
+
+    <!-- 5.1 Paso a Paso NDP + Particularidades Armenia -->
+    <div class="split-grid-asym">
+      <div class="figure-card">
+        <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+          <div class="dossier-bar-left">
+            <span class="index-num">5.1</span>
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Secuencia Paso a Paso del Análisis NDP</strong>
+          </div>
+        </div>
+        <ol class="step-list">
+          <li class="step-item">
+            <div class="step-badge">01</div>
+            <div>
+              <strong>Conjunto de ≥ 11 Pares de Registros:</strong> Selección compatible con magnitud, distancia, mecanismo focal (subducción/cortical) y condiciones de sitio según ASCE 41-17 Sec. 7.4.4.
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-badge">02</div>
+            <div>
+              <strong>Banda de Periodos de Escalado:</strong> Ajuste del espectro promedio sobre el rango $[0.2\,T_{\min}, \; 1.5\,T_{\max}]$, asegurando participación modal $\ge 90\%$ en $T_{\min}$ y alargamiento de periodo inelástico en $T_{\max}$.
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-badge">03</div>
+            <div>
+              <strong>Condición Inicial y Amortiguamiento:</strong> Partir de <code>GRAV_NL</code>; aplicar integración directa (HHT-$\alpha$ o Newmark) con amortiguamiento de Rayleigh acotado (2%–3%) para no sobreamortiguar rótulas fluyentes.
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-badge">04</div>
+            <div>
+              <strong>Postproceso Estadístico:</strong> Evaluar el <strong>valor medio</strong> de los máximos absolutos de deriva, rotación plástica y fuerzas sobre los $\ge 11$ registros y verificar ausencia de colapso dinámico.
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="aside-box alert-box">
+        <p class="aside-title">Criterio Crítico: Cenizas Alofánicas en Armenia (Sismo Chocó 2026)</p>
+        <ul style="margin: 0; padding-left: 1.15rem; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-sm);">
+          <li>
+            <strong>Prohibición de desamplificación ($SF \ge 1.0$):</strong> Al emplear registros locales reales sobre cenizas volcánicas alofánicas (como el Sismo del Chocó 2026 en Armenia), <strong>no se debe aplicar $SF &lt; 1.0$</strong> aun cuando un pico espectral supere puntualmente el espectro objetivo normativo. Desamplificar destruye la energía real observada en sitio.
+          </li>
+          <li>
+            <strong>Amplitude Scaling vs Wavelets:</strong> Se prioriza el <em>Amplitude Scaling</em> (escalado lineal constante) frente al ajuste estricto por <em>Wavelets</em> (<em>Spectral Matching</em>). Las onditas modifican las componentes de frecuencia y pueden eliminar los <strong>pulsos coherentes de velocidad ($PGV$)</strong> propios de la cuenca de cenizas alofánicas, subestimando demandas reales de deriva plástica.
+          </li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- 5.2 Simulador Interactivo de Escalado Espectral NDP -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">5.2</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Simulador Interactivo de Escalado Espectral: Espectro de Sitio Armenia vs Sismo Chocó 2026</strong>
+        </div>
+        <span class="tag-warm">RANGO $[0.2\,T_{\min}, \; 1.5\,T_{\max}]$</span>
+      </div>
+
+      <div class="control-grid" style="margin-bottom: var(--space-md);">
+        <div class="field-group">
+          <label for="rng-tmin">Periodo mínimo $T_{\min}$ (s) <span id="lbl-tmin">0.25 s</span></label>
+          <input type="range" id="rng-tmin" min="0.10" max="0.60" step="0.05" value="0.25" oninput="updateSpectrumChart()">
+        </div>
+        <div class="field-group">
+          <label for="rng-tmax">Periodo máximo $T_{\max}$ (s) <span id="lbl-tmax">1.10 s</span></label>
+          <input type="range" id="rng-tmax" min="0.50" max="2.20" step="0.05" value="1.10" oninput="updateSpectrumChart()">
+        </div>
+        <div class="field-group">
+          <label for="rng-sf">Factor de Escala $SF$ <span id="lbl-sf">1.15</span></label>
+          <input type="range" id="rng-sf" min="0.65" max="1.80" step="0.05" value="1.15" oninput="updateSpectrumChart()">
+        </div>
+        <div class="field-group">
+          <label for="sel-scale-method">Técnica de Ajuste</label>
+          <select id="sel-scale-method" onchange="updateSpectrumChart()">
+            <option value="amplitude">Amplitude Scaling (Preserva pulsos PGV)</option>
+            <option value="wavelets">Wavelets / Spectral Matching (Altera fase y pulsos)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="ndp-status-banner" class="status-banner ok" style="margin-bottom: var(--space-md);">
+        <span id="ndp-status-text">Cumple: SF = 1.15 ≥ 1.0 y razón media en [0.05 s, 1.65 s] ≥ 0.90 del espectro objetivo. Pulsos de velocidad preservados.</span>
+      </div>
+
+      <div class="split-grid-wide-chart">
+        <div>
+          <h4 class="chart-title">Espectros de Respuesta Elástica ($S_a$ con $\zeta = 5\%$)</h4>
+          <p class="chart-subtitle">Aceleración espectral ($g$) vs Periodo $T$ (s) — Banda sombreada $[0.2\,T_{\min}, 1.5\,T_{\max}]$</p>
+          <div class="chart-box">
+            <canvas id="chart-spectrum"></canvas>
+          </div>
+          <p class="chart-source">Curva representativa de sitio sobre cenizas alofánicas en Armenia frente a registro local de referencia (Sismo Chocó 2026).</p>
+        </div>
+
+        <div>
+          <h4 class="chart-title">Impacto en Registro de Velocidad ($V(t)$)</h4>
+          <p class="chart-subtitle">Preservación de pulso coherente de velocidad en suelo blando alofánico</p>
+          <div class="chart-box">
+            <canvas id="chart-velocity"></canvas>
+          </div>
+          <p class="chart-source" id="vel-note">Amplitude Scaling multiplica la amplitud por SF manteniendo intacta la forma del pulso de velocidad.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5.3 Criterios de Aceptación LS, IO, NSR-10 A.12 y Regla de 11 Registros -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">5.3</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">Criterios de Aceptación por Derivas, No Estructurales y Regla de 11 Registros</strong>
+        </div>
+        <span class="tag-slate">LS (S-3/N-C) · IO (S-1/N-B) · NSR-10 A.6.4 / A.12</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>Sistema Estructural / Criterio</th>
+              <th>Ocupación Inmediata (IO / S-1)</th>
+              <th>Seguridad de Vida (LS / S-3)</th>
+              <th>NSR-10 (Cap. A.6.4 y A.12)</th>
+              <th>Observación de Desempeño</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pórticos de Concreto Reforzado</strong></td>
+              <td class="num-cell">~1.0% transitoria<br><span style="font-size:0.78rem; color:var(--on-surface-variant);">Fisuración menor</span></td>
+              <td class="num-cell">~2.0% transitoria<br><span style="font-size:0.78rem; color:var(--on-surface-variant);">Fluencia controlada</span></td>
+              <td class="num-cell"><strong>1.0% máx.</strong> (A.6.4)<br>Umbral A.12: 0.20%–0.40%</td>
+              <td>En NSR-10 las derivas de diseño (1.0%) protegen elementos no estructurales y estabilidad global.</td>
+            </tr>
+            <tr>
+              <td><strong>Muros Estructurales de Concreto</strong></td>
+              <td class="num-cell">~0.5% transitoria</td>
+              <td class="num-cell">~1.0% transitoria</td>
+              <td class="num-cell"><strong>1.0% máx.</strong> (A.6.4)</td>
+              <td>En muros de baja relación de aspecto ($h_w/l_w &lt; 2.5$), controlar corte y deslizamiento en base.</td>
+            </tr>
+            <tr>
+              <td><strong>Mampostería Estructural / Confinada</strong></td>
+              <td class="num-cell">~0.3% transitoria</td>
+              <td class="num-cell">~0.6% transitoria</td>
+              <td class="num-cell"><strong>0.5% máx.</strong> (A.6.4)</td>
+              <td>Baja capacidad de deformación inelástica; alta rigidez y degradación rápida tras agrietamiento diagonal.</td>
+            </tr>
+            <tr>
+              <td><strong>Componentes No Estructurales</strong></td>
+              <td class="num-cell"><strong>N-B</strong> (Retención posición)</td>
+              <td class="num-cell"><strong>N-C</strong> (Seguridad de vida)</td>
+              <td class="num-cell">Cap. A.9 (Grado desempeño)</td>
+              <td>Sensibles a deriva (muros divisorios, ventanería) vs sensibles a aceleración $F_p$ (equipos, cielorrasos).</td>
+            </tr>
+            <tr>
+              <td><strong>Regla Estadística NDP (≥ 11 Registros)</strong></td>
+              <td colspan="3">Evaluación sobre el <strong>promedio</strong> de los picos absolutos de los ≥ 11 análisis; acciones frágiles verificadas con factor $\gamma$ y $Q_{CL}$.</td>
+              <td>Ningún registro debe producir inestabilidad lateral o pérdida de soporte gravitacional.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 06: LIMITACIONES TÉCNICAS DE SAP2000 ==================== -->
+  <section id="sec-06" class="dossier-section">
+    <div>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">SECCIÓN 06</span>
+          <span class="dossier-meta">LIMITACIONES NUMÉRICAS Y CRITERIO INGENIERIL</span>
+        </div>
+        <span class="dossier-meta">SAP2000 · OPEN SEES / PERFORM-3D · INTERACCIÓN SUELO-ESTRUCTURA</span>
+      </div>
+      <h2 class="section-title">Limitaciones técnicas de SAP2000 y cómo mitigarlas en la práctica profesional</h2>
+      <p class="prose">
+        Ningún software de análisis sustituye el juicio del ingeniero estructural. Al modelar edificaciones existentes hasta estados cercanos a Prevención del Colapso, SAP2000 presenta restricciones numéricas y constitutivas específicas que deben ser compensadas mediante estrategias de modelación o verificaciones complementarias.
+      </p>
+    </div>
+
+    <div class="card-grid-2">
+      <article class="figure-card">
+        <span class="index-num">LIMITACIÓN 01</span>
+        <h3 class="sub-title">Inestabilidades Numéricas en Caída C–D</h3>
+        <p style="font-size: 0.93rem; margin: 0 0 var(--space-sm) 0;">
+          Las caídas abruptas de resistencia entre el punto C y el punto D generan rigidez tangente negativa infinita, ocasionando falta de convergencia prematura tanto en Pushover como en Integración Directa (NDP).
+        </p>
+        <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+          <strong style="font-size: 0.85rem; color: var(--secondary);">Mitigación recomendada:</strong>
+          <span style="font-size: 0.85rem;"> Suavizar la pendiente C–D con $\Delta\theta_{CD} \approx 0.05 a_{CE} - 0.10 a_{CE}$, activar <em>Event-to-Event Stepping</em> y <em>Line Search</em>, y auditar los pasos previos a la pérdida de convergencia.</span>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <span class="index-num">LIMITACIÓN 02</span>
+        <h3 class="sub-title">Degradación <em>In-Cycle</em> vs Cíclica</h3>
+        <p style="font-size: 0.93rem; margin: 0 0 var(--space-sm) 0;">
+          Las rótulas estándar de SAP2000 (Takeda / Pivot) representan degradación cíclica de rigidez entre lazos sucesivos, pero carecen de modelos avanzados de degradación <em>dentro del mismo ciclo</em> (como Ibarra-Medina-Krawinkler) para pandeo de barras o pérdida de confinamiento súbita.
+        </p>
+        <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+          <strong style="font-size: 0.85rem; color: var(--secondary);">Mitigación recomendada:</strong>
+          <span style="font-size: 0.85rem;"> Para análisis de colapso extremo o alta degradación por cortante simultáneo, contrastar con modelos especializados (PERFORM-3D / OpenSees) o verificar cortante como acción frágil paso a paso.</span>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <span class="index-num">LIMITACIÓN 03</span>
+        <h3 class="sub-title">Fibras ($P-M_2-M_3$) vs Rótulas Concentradas</h3>
+        <p style="font-size: 0.93rem; margin: 0 0 var(--space-sm) 0;">
+          Las rótulas de fibras capturan naturalmente el acoplamiento axial-flexión variable y la migración del eje neutro, pero no modelan automáticamente el deslizamiento de barras (<em>bar slip</em>) ni fallas por cortante, y son sensibles a la longitud de integración (localización de deformaciones).
+        </p>
+        <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+          <strong style="font-size: 0.85rem; color: var(--secondary);">Mitigación recomendada:</strong>
+          <span style="font-size: 0.85rem;"> Calibrar la longitud de la zona de fibras exactamente igual a $L_p$ y añadir resortes elásticos/inelásticos de cortante y de rotación por <em>bar slip</em> en la base de muros y columnas.</span>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <span class="index-num">LIMITACIÓN 04</span>
+        <h3 class="sub-title">Interacción Suelo-Estructura (ISE) en Cenizas Alofánicas</h3>
+        <p style="font-size: 0.93rem; margin: 0 0 var(--space-sm) 0;">
+          Los apoyos empotrados por defecto en SAP2000 ignoran la flexibilidad rotacional de zapatas (ASCE 41-17 Tabla 8-4), el alargamiento del periodo efectivo ($\tilde{T} &gt; T$) y el amortiguamiento por radiación de la cimentación ($\beta_0$, NSR-10 Fig. A-2.2-1).
+        </p>
+        <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+          <strong style="font-size: 0.85rem; color: var(--secondary);">Mitigación recomendada:</strong>
+          <span style="font-size: 0.85rem;"> Incorporar resortes no lineales de Winkler o impedancias dinámicas bajo cimentaciones superficiales para no subestimar derivas de entrepiso en edificios medianos y altos sobre cenizas alofánicas.</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Esquema SVG Técnico Limpio: Síntesis Visual de Rótula Plástica & ISE -->
+    <div class="figure-card">
+      <div class="dossier-bar" style="border-bottom-width: 1px; border-color: var(--outline-variant);">
+        <div class="dossier-bar-left">
+          <span class="index-num">ESQUEMA</span>
+          <strong style="font-family: var(--font-headline); font-size: 1.1rem;">Anatomía del Modelo No Lineal en Pórtico de Concreto sobre Cenizas Alofánicas</strong>
+        </div>
+        <span class="tag-slate">SÍNTESIS DE MODELACIÓN</span>
+      </div>
+
+      <svg class="svg-schematic" viewBox="0 0 860 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema estructural de pórtico con rótulas plásticas, zona rígida en nudo, longitud de rótula plástica Lp e interacción suelo-estructura">
+        <!-- Fondo suelo cenizas alofanicas -->
+        <rect x="20" y="215" width="820" height="65" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="34" y="268" class="svg-label-muted">ESTRATO DE CENIZAS VOLCÁNICAS ALOFÁNICAS (ARMENIA) · ESPECTRO DE SITIO &amp; RESORTES ISE (TABLA 8-4 ASCE 41-17)</text>
+
+        <!-- Zapatas y resortes ISE -->
+        <rect x="130" y="200" width="90" height="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+        <rect x="440" y="200" width="90" height="20" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+        <!-- Resortes esquematicos -->
+        <polyline points="145,220 140,227 150,234 140,241 145,248" fill="none" stroke="var(--secondary)" stroke-width="1.5" />
+        <polyline points="205,220 200,227 210,234 200,241 205,248" fill="none" stroke="var(--secondary)" stroke-width="1.5" />
+        <polyline points="455,220 450,227 460,234 450,241 455,248" fill="none" stroke="var(--secondary)" stroke-width="1.5" />
+        <polyline points="515,220 510,227 520,234 510,241 515,248" fill="none" stroke="var(--secondary)" stroke-width="1.5" />
+
+        <!-- Columnas -->
+        <rect x="167" y="55" width="16" height="145" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8" />
+        <rect x="477" y="55" width="16" height="145" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8" />
+
+        <!-- Viga -->
+        <rect x="183" y="55" width="294" height="16" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.8" />
+
+        <!-- Nudos rigidos (panel zones) -->
+        <rect x="167" y="55" width="16" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+        <rect x="477" y="55" width="16" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" />
+
+        <!-- Rotulas plasticas (circulos) -->
+        <circle cx="175" cy="186" r="8" fill="var(--data-4)" stroke="var(--on-error)" stroke-width="1.5" />
+        <circle cx="485" cy="186" r="8" fill="var(--data-4)" stroke="var(--on-error)" stroke-width="1.5" />
+        <circle cx="203" cy="63" r="8" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5" />
+        <circle cx="457" cy="63" r="8" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1.5" />
+
+        <!-- Cota Lp -->
+        <line x1="183" y1="40" x2="225" y2="40" stroke="var(--secondary)" stroke-width="1.5" />
+        <line x1="183" y1="35" x2="183" y2="45" stroke="var(--secondary)" stroke-width="1.5" />
+        <line x1="225" y1="35" x2="225" y2="45" stroke="var(--secondary)" stroke-width="1.5" />
+        <text x="180" y="28" class="svg-label-accent">Lp = 0.08L + 0.022·fye·db</text>
+
+        <!-- Fuerza sismica lateral -->
+        <line x1="70" y1="63" x2="152" y2="63" stroke="var(--data-4)" stroke-width="2.5" />
+        <polygon points="152,58 164,63 152,68" fill="var(--data-4)" />
+        <text x="34" y="53" class="svg-title">F(t) / PUSHOVER</text>
+        <text x="34" y="81" class="svg-label-muted">Control desplaz. δt</text>
+
+        <!-- Leyenda derecha -->
+        <rect x="570" y="25" width="265" height="170" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" />
+        <text x="586" y="47" class="svg-title">COMPONENTES DEL MODELO</text>
+
+        <circle cx="592" cy="70" r="6" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1" />
+        <text x="606" y="74" class="svg-label">Rótula M3 en viga (0.3–0.5 EcIg)</text>
+
+        <circle cx="592" cy="96" r="6" fill="var(--data-4)" stroke="var(--on-error)" stroke-width="1" />
+        <text x="606" y="100" class="svg-label">Rótula P-M2-M3 / Fibras en columna</text>
+
+        <rect x="586" y="114" width="12" height="12" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1" />
+        <text x="606" y="124" class="svg-label">Zona panel nudo (cortante frágil γ)</text>
+
+        <line x1="584" y1="145" x2="600" y2="145" stroke="var(--secondary)" stroke-width="2" />
+        <text x="606" y="149" class="svg-label">Resortes ISE (rotación + corte base)</text>
+
+        <text x="586" y="177" class="svg-label-muted">Histéresis: Takeda ku = k0·(dy/dm)^α</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER / REFERENCIAS ==================== -->
+  <footer class="dossier-footer">
+    <p style="margin: 0 0 var(--space-xs) 0;">
+      <strong>Fuentes Técnicas de Referencia:</strong>
+      <a href="Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf" target="_blank" rel="noopener noreferrer">ASCE/SEI 41-17</a> (<em>Seismic Evaluation and Retrofit of Existing Buildings</em>);
+      <a href="Capitulos/ACI%203691m-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf" target="_blank" rel="noopener noreferrer">ACI 369.1M-17</a> (<em>Seismic Evaluation and Retrofit of Existing Concrete Buildings</em>);
+      <a href="Capitulos/ACI%20562-Repair%20St%20Concrete-190521.pdf" target="_blank" rel="noopener noreferrer">ACI 562-19</a> (<em>Assessment, Repair, and Rehabilitation of Existing Concrete Structures</em>);
+      <a href="Capitulos/Titulo-A-NSR-10_Decrypted.PDF" target="_blank" rel="noopener noreferrer">Reglamento Colombiano NSR-10</a> (Capítulos A.6, A.10 y A.12);
+      FEMA 273, FEMA 274, FEMA 356 y FEMA 547; estudios sismotectónicos del Eje Cafetero, Abanico Quindío–Risaralda (Espinosa) y zonificación geodinámica de Armenia.
+    </p>
+    <p style="margin: 0;">
+      Nota de uso ingenieril: Las calculadoras y simuladores de este informe son herramientas conceptuales de apoyo metodológico; todo proyecto de rehabilitación sísmica requiere modelación estructural completa y verificación bajo responsabilidad de un profesional facultado.
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  /* ==================== HELPER: READ DESIGN TOKENS ==================== */
+  function getToken(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  /* ==================== SECCIÓN 01: NORM EXPLORER ==================== */
+  const normData = {
+    asce: {
+      tag: `ESTÁNDAR RECTOR DE DESEMPEÑO`,
+      title: `ASCE/SEI 41-17 — Seismic Evaluation and Retrofit of Existing Buildings`,
+      desc: `Define el marco completo de evaluación en tres niveles (Tier 1 Screening, Tier 2 por deficiencias, Tier 3 Sistemático), los niveles de desempeño estructural (S-1 a S-5) y no estructural (N-A a N-D), los cuatro procedimientos de análisis (LSP, LDP, NSP, NDP) y los factores de confiabilidad γ para acciones frágiles.`,
+      link: `Articulación: En concreto reforzado, el Capítulo 10 adopta las formulaciones continuas calibradas de ACI 369.1M-17.`,
+      pdf: `Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf`,
+      pdfLabel: `ASCE/SEI 41-17`
+    },
+    aci369: {
+      tag: `ESPECÍFICO DE CONCRETO REFORZADO`,
+      title: `ACI 369.1M-17 — Standard Requirements for Seismic Evaluation and Retrofit`,
+      desc: `Establece ecuaciones continuas para los ángulos de rotación plástica a_CE, b_CE y c_CE en columnas y vigas en función de la carga axial, cuantía transversal y cortante, además de los rangos de rigidez efectiva compatibles con fibras (0.15 a 0.5 EcIg en muros) y muestreo de núcleos (CV > 20%).`,
+      link: `Articulación: Actúa como documento técnico base del Capítulo 10 de ASCE 41-17 para elementos de concreto.`,
+      pdf: `Capitulos/ACI%203691m-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf`,
+      pdfLabel: `ACI 369.1M-17`
+    },
+    aci562: {
+      tag: `REPARACIÓN Y REHABILITACIÓN`,
+      title: `ACI 562-19 — Code Requirements for Assessment, Repair, and Rehabilitation`,
+      desc: `Regula el diagnóstico, compatibilidad de materiales de reparación y protección contra corrosión en estructuras de concreto existentes. Su Sección 4.3.3 ordena evaluar condiciones potencialmente peligrosas bajo BSE-1E (Prevención del Colapso en SDC D/E/F) remitiendo directamente a ASCE 41.`,
+      link: `Articulación: Integra la reparación de durabilidad y el refuerzo sísmico de estructuras con daño sustancial.`,
+      pdf: `Capitulos/ACI%20562-Repair%20St%20Concrete-190521.pdf`,
+      pdfLabel: `ACI 562-19`
+    },
+    nsr10: {
+      tag: `REGLAMENTO COLOMBIANO VIGENTE`,
+      title: `NSR-10 — Capítulo A.10 (Edificaciones Existentes) y A.12 (Umbral de Daño)`,
+      desc: `Define criterios obligatorios en Colombia para evaluación de vulnerabilidad, reforzamiento y actualización sísmica mediante factores φc (calidad diseño/construcción) y φe (estado de conservación), límites estrictos de deriva (1.0% en pórticos/muros; 0.5% en mampostería, Sec. A.6.4) y umbral de daño A.12.`,
+      link: `Articulación: Los métodos no lineales y criterios por desempeño de ASCE 41 complementan A.10 en proyectos complejos o Grupo IV.`,
+      pdf: `Capitulos/Titulo-A-NSR-10_Decrypted.PDF`,
+      pdfLabel: `NSR-10 · Título A`
+    },
+    fema: {
+      tag: `PRECEDENTES HISTÓRICOS Y TÉCNICAS`,
+      title: `FEMA 273 / FEMA 274 (1997) · FEMA 356 (2000) · FEMA 547 (2006)`,
+      desc: `FEMA 273 y su prenorma FEMA 356 formalizaron por primera vez el factor de conocimiento κ, la curva backbone A-B-C-D-E y los factores m. FEMA 547 aporta las técnicas constructivas de reforzamiento (pórticos arriostrados CBF, muros de cortante, encamisados), alertando sobre el incremento de fuerzas de volcamiento al rigidizar.`,
+      link: `Articulación: Base evolutiva directa de ASCE 41-17; sus tablas discretas fueron superadas por las ecuaciones continuas de ACI 369.1.`
+    }
+  };
+
+  function selectNormCard(key) {
+    const keys = [`asce`, `aci369`, `aci562`, `nsr10`, `fema`];
+    keys.forEach(function(k) {
+      const btn = document.getElementById(`btn-norm-` + k);
+      if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+    });
+    const d = normData[key];
+    if (!d) return;
+    const tagEl = document.getElementById(`norm-tag`);
+    const titleEl = document.getElementById(`norm-title`);
+    const descEl = document.getElementById(`norm-desc`);
+    const linkEl = document.getElementById(`norm-link`);
+    const pdfEl = document.getElementById(`norm-pdf`);
+    if (tagEl) tagEl.textContent = d.tag;
+    if (titleEl) titleEl.textContent = d.title;
+    if (descEl) descEl.textContent = d.desc;
+    if (linkEl) linkEl.textContent = d.link;
+    if (pdfEl) {
+      if (d.pdf) {
+        pdfEl.href = d.pdf;
+        pdfEl.textContent = `Abrir PDF de ${d.pdfLabel} ↗`;
+        pdfEl.hidden = false;
+      } else {
+        pdfEl.hidden = true;
+      }
+    }
+  }
+
+  /* ==================== SECCIÓN 02.1: PERFORMANCE OBJECTIVES ==================== */
+  const perfMatrixMap = {
+    'I-II_BPOE': {
+      b1: `BSE-1E · Tr ≈ 225 años (20% / 50 años)`,
+      t1: `Seguridad de Vida (S-3) + No Estructural (N-C)`,
+      d1: `Daño estructural significativo manteniendo estabilidad y rutas de evacuación seguras sin caída de elementos no estructurales peligrosos.`,
+      b2: `BSE-2E · Tr ≈ 975 años (5% / 50 años)`,
+      t2: `Prevención del Colapso (S-5) + Riesgos Reducidos (N-D)`,
+      d2: `Daño severo cercano a inestabilidad lateral, pero conservando integridad de soporte gravitacional sin colapso parcial o total.`
+    },
+    'III_BPOE': {
+      b1: `BSE-1E · Tr ≈ 225 años (20% / 50 años)`,
+      t1: `Control de Daño (S-2) + Retención Posición (N-B)`,
+      d1: `Nivel intermedio entre IO y LS para edificaciones de alta concentración; reparabilidad rápida y contención de equipamiento.`,
+      b2: `BSE-2E · Tr ≈ 975 años (5% / 50 años)`,
+      t2: `Seguridad Limitada (S-4) + Riesgos Reducidos (N-D)`,
+      d2: `Margen adicional sobre Prevención del Colapso por tratarse de ocupación numerosa o riesgo público elevado.`
+    },
+    'IV_BPOE': {
+      b1: `BSE-1E · Tr ≈ 225 años (20% / 50 años)`,
+      t1: `Ocupación Inmediata (S-1) + Retención Posición (N-B)`,
+      d1: `Daño estructural muy leve (etiqueta verde tras el sismo); hospitales y centros de emergencia permanecen utilizables de inmediato.`,
+      b2: `BSE-2E · Tr ≈ 975 años (5% / 50 años)`,
+      t2: `Seguridad de Vida (S-3) + Riesgos Reducidos (N-D)`,
+      d2: `Ante sismos severos raros, garantiza evacuación y seguridad de vida de pacientes y personal sin colapso.`
+    },
+    'I-II_BPON': {
+      b1: `BSE-1N · 2/3 del espectro BSE-2N`,
+      t1: `Seguridad de Vida (S-3) + Retención Posición (N-B) [3-B]`,
+      d1: `Estándar equivalente a edificación nueva según Tabla 2-3 de ASCE 41-17 (análogo al nivel de diseño NSR-10 Tr=475 años).`,
+      b2: `BSE-2N · Sismo MCE_R (2% / 50 años, Tr ≈ 2475 años)`,
+      t2: `Prevención del Colapso (S-5) + Riesgos Reducidos (N-D) [5-D]`,
+      d2: `Verificación equivalente a sismo máximo considerado en edificios nuevos convencionales.`
+    },
+    'III_BPON': {
+      b1: `BSE-1N · 2/3 del espectro BSE-2N`,
+      t1: `Control de Daño (S-2) + Retención Posición (N-B) [2-B]`,
+      d1: `Exige mayor rigidez y protección no estructural que en Riesgo I/II equivalente a código nuevo.`,
+      b2: `BSE-2N · Sismo MCE_R (Tr ≈ 2475 años)`,
+      t2: `Seguridad Limitada (S-4) + Riesgos Reducidos (N-D) [4-D]`,
+      d2: `Desempeño estructural superior al mínimo de colapso para proteger alta concentración de ocupantes.`
+    },
+    'IV_BPON': {
+      b1: `BSE-1N · 2/3 del espectro BSE-2N`,
+      t1: `Ocupación Inmediata (S-1) + Operacional (N-A) [1-A]`,
+      d1: `Edificación esencial totalmente operativa con servicios de respaldo funcionando tras el sismo de diseño.`,
+      b2: `BSE-2N · Sismo MCE_R (Tr ≈ 2475 años)`,
+      t2: `Seguridad de Vida (S-3) + Riesgos Reducidos (N-D) [3-D]`,
+      d2: `Preserva la seguridad de vida incluso frente al sismo máximo considerado MCE_R.`
+    },
+    'I-II_NSR10': {
+      b1: `Sismo de Diseño NSR-10 (Tr = 475 años, 10%/50 años)`,
+      t1: `Seguridad de Vida (Grupo de Uso I) — Cap. A.10`,
+      d1: `Exige verificar derivas ≤ 1.0% (pórticos/muros) o ≤ 0.5% (mampostería) y resistencia afectada por φc · φe.`,
+      b2: `Intervención Reducida / Renovación (A.10.9)`,
+      t2: `Control de Vulnerabilidad Histórica / Reparación`,
+      d2: `Permite espectros reducidos únicamente en casos excepcionales autorizados para edificaciones previas a 1984 con declaratoria patrimonial.`
+    },
+    'III_NSR10': {
+      b1: `Sismo de Diseño NSR-10 × I = 1.25 (Grupo III)`,
+      t1: `Atención a la Comunidad (Tr = 475 años ponderado)`,
+      d1: `Factor de importancia I = 1.25 incrementa las demandas elásticas de diseño y el grado de desempeño no estructural (Superior/Bueno).`,
+      b2: `Verificación de Umbral de Daño (Cap. A.12)`,
+      t2: `Limitación de Daño Temprano en Colegios / Teatros`,
+      d2: `Comprobación de rigidez lateral suficiente para limitar reparaciones ante eventos frecuentes.`
+    },
+    'IV_NSR10': {
+      b1: `Sismo de Diseño NSR-10 × I = 1.50 (Grupo IV Indispensables)`,
+      t1: `Operación Post-Sismo (Tr = 475 años, I = 1.50)`,
+      d1: `Obligatorio actualizar vulnerabilidad en edificaciones indispensables (hospitales, centrales de emergencia) con grado de desempeño no estructural Superior.`,
+      b2: `Umbral de Daño Obligatorio (Cap. A.12)`,
+      t2: `Sismo Frecuente (Tr ≈ 30–50 años)`,
+      d2: `Exige mantener la edificación en rango esencialmente elástico con derivas mínimas que eviten interrupción de servicios médicos.`
+    }
+  };
+
+  function updatePerformanceMatrix() {
+    const riskEl = document.getElementById(`sel-risk-cat`);
+    const objEl = document.getElementById(`sel-obj-type`);
+    if (!riskEl || !objEl) return;
+    const key = riskEl.value + `_` + objEl.value;
+    const item = perfMatrixMap[key];
+    if (!item) return;
+
+    const mapIds = [
+      [`perf-h1-badge`, item.b1],
+      [`perf-h1-title`, item.t1],
+      [`perf-h1-desc`, item.d1],
+      [`perf-h2-badge`, item.b2],
+      [`perf-h2-title`, item.t2],
+      [`perf-h2-desc`, item.d2]
+    ];
+    mapIds.forEach(function(pair) {
+      const el = document.getElementById(pair[0]);
+      if (el) el.textContent = pair[1];
+    });
+  }
+
+  /* ==================== SECCIÓN 02.2: KNOWLEDGE FACTOR ==================== */
+  function calcKnowledgeFactor() {
+    const docs = document.getElementById(`sel-docs`);
+    const cv = document.getElementById(`sel-cv`);
+    const cond = document.getElementById(`sel-cond`);
+    if (!docs || !cv || !cond) return;
+
+    const isComprehensive = (docs.value === `full` || docs.value === `survey`) && cv.value === `lowcv`;
+    const kappa = isComprehensive ? 1.00 : 0.75;
+
+    let phiC = 1.00;
+    if (docs.value === `partial` && cv.value === `default`) phiC = 0.75;
+    else if (docs.value === `partial` || cv.value !== `lowcv`) phiC = 0.85;
+
+    let phiE = 1.00;
+    if (cond.value === `fair`) phiE = 0.90;
+    else if (cond.value === `poor`) phiE = 0.75;
+
+    const phiCE = (phiC * phiE).toFixed(2);
+
+    const outK = document.getElementById(`out-kappa`);
+    const outLev = document.getElementById(`out-klevel`);
+    const outPhi = document.getElementById(`out-phice`);
+    const outNL = document.getElementById(`out-nl-ok`);
+    const note = document.getElementById(`kappa-note`);
+
+    if (outK) outK.textContent = kappa.toFixed(2);
+    if (outLev) outLev.textContent = isComprehensive ? `Comprensivo` : `Mínimo`;
+    if (outPhi) outPhi.textContent = phiCE;
+    if (outNL) {
+      if (isComprehensive) {
+        outNL.textContent = `Sí (Requerido)`;
+        outNL.style.color = getToken(`--positive`);
+      } else {
+        outNL.textContent = `Restringido (Ampliar ensayos)`;
+        outNL.style.color = getToken(`--error`);
+      }
+    }
+    if (note) {
+      if (isComprehensive) {
+        note.textContent = `Conocimiento comprensivo: se permiten análisis lineales y no lineales sin penalización por incertidumbre (κ = 1.00).`;
+      } else if (cv.value === `highcv`) {
+        note.textContent = `CV > 20%: ACI 369.1-17 Sec. 2.2.4.2 limita la resistencia esperada a la media menos 1σ y ASCE 41 penaliza con κ = 0.75.`;
+      } else {
+        note.textContent = `Conocimiento mínimo (κ = 0.75): ASCE 41-17 / FEMA 274 desaconsejan procedimientos no lineales sin completar el levantamiento de detalles.`;
+      }
+    }
+  }
+
+  /* ==================== SECCIÓN 02.4: ANALYSIS METHOD ==================== */
+  function selectAnalysisMethod() {
+    const dcr = document.getElementById(`sel-dcr`);
+    const reg = document.getElementById(`sel-reg`);
+    if (!dcr || !reg) return;
+
+    const badge = document.getElementById(`method-badge`);
+    const title = document.getElementById(`method-title`);
+    const desc = document.getElementById(`method-desc`);
+
+    if (dcr.value === `low` && reg.value === `regular`) {
+      if (badge) badge.textContent = `LSP / LDP PERMITIDOS`;
+      if (title) title.textContent = `Procedimiento Estático Lineal (LSP) o Dinámico Lineal (LDP)`;
+      if (desc) desc.textContent = `Con DCR ≤ 2.0 y estructura regular dominada por el primer modo, los métodos lineales predicen adecuadamente la distribución de demandas sísmicas (ASCE 41-17 Sec. 7.3.1).`;
+    } else if (dcr.value === `low` && reg.value === `irregular`) {
+      if (badge) badge.textContent = `LDP REQUERIDO (LSP PROHIBIDO)`;
+      if (title) title.textContent = `Procedimiento Dinámico Lineal (LDP — Análisis Espectral Modal)`;
+      if (desc) desc.textContent = `Las irregularidades de rigidez, masa o torsión alteran las formas modales; la fuerza lateral estática de LSP no es válida y se requiere análisis modal espectral (LDP) o no lineal.`;
+    } else if (dcr.value === `high` && reg.value === `regular`) {
+      if (badge) badge.textContent = `NSP (PUSHOVER) RECOMENDADO`;
+      if (title) title.textContent = `Procedimiento Estático No Lineal (NSP — Pushover)`;
+      if (desc) desc.textContent = `Cuando DCR > 2.0, los métodos elásticos fallan en capturar la redistribución inelástica. El Pushover (NSP) modela directamente las rótulas plásticas hasta el desplazamiento objetivo δt.`;
+    } else {
+      if (badge) badge.textContent = `NDP (TIME-HISTORY) OBLIGATORIO`;
+      if (title) title.textContent = `Procedimiento Dinámico No Lineal (NDP) — O NSP + Verificación LDP`;
+      if (desc) desc.textContent = `La combinación de alta inelasticidad (DCR > 2.0) e irregularidad o modos altos relevantes exige análisis paso a paso en el tiempo con ≥ 11 pares de registros (ASCE 41-17 Sec. 7.3.2).`;
+    }
+  }
+
+  /* ==================== SECCIÓN 02.6: BACKBONE CHART ==================== */
+  let backboneChart = null;
+
+  function computeBackboneParams(nRatio, rhoT, vRatio) {
+    let a = 0.042 - 0.043 * nRatio + 0.63 * rhoT - 0.023 * vRatio;
+    if (a < 0) a = 0;
+    const fRatio = 15.0; // f_ytE / f_cE tipico (~460/30)
+    const denom = 5.0 + (nRatio / (0.8 * Math.max(rhoT, 0.0005) * fRatio));
+    let b = (0.5 / denom) - 0.01;
+    if (b < a) b = a + 0.005;
+    let c = 0.24 - 0.4 * nRatio;
+    if (c < 0) c = 0;
+
+    const io = Math.min(0.15 * a, 0.005);
+    const ls = 0.5 * b;
+    const cp = 0.7 * b;
+    return { a, b, c, io, ls, cp };
+  }
+
+  function updateBackbone() {
+    const rAxial = document.getElementById(`rng-axial`);
+    const rRhot = document.getElementById(`rng-rhot`);
+    const rVratio = document.getElementById(`rng-vratio`);
+    if (!rAxial || !rRhot || !rVratio) return;
+
+    const nRatio = parseFloat(rAxial.value);
+    const rhoT = parseFloat(rRhot.value);
+    const vRatio = parseFloat(rVratio.value);
+
+    const lblAx = document.getElementById(`lbl-axial`);
+    const lblRh = document.getElementById(`lbl-rhot`);
+    const lblVr = document.getElementById(`lbl-vratio`);
+    if (lblAx) lblAx.textContent = nRatio.toFixed(2);
+    if (lblRh) lblRh.textContent = rhoT.toFixed(3);
+    if (lblVr) lblVr.textContent = vRatio.toFixed(2);
+
+    const p = computeBackboneParams(nRatio, rhoT, vRatio);
+
+    const elA = document.getElementById(`bb-a`);
+    const elB = document.getElementById(`bb-b`);
+    const elC = document.getElementById(`bb-c`);
+    const elIO = document.getElementById(`bb-iolscp`);
+    if (elA) elA.textContent = p.a.toFixed(4) + ` rad`;
+    if (elB) elB.textContent = p.b.toFixed(4) + ` rad`;
+    if (elC) elC.textContent = p.c.toFixed(2);
+    if (elIO) elIO.textContent = p.io.toFixed(4) + ` / ` + p.ls.toFixed(3) + ` / ` + p.cp.toFixed(3);
+
+    const thetaY = 0.005;
+    const cDrop = p.a + 0.002;
+    const pts = [
+      { x: 0, y: 0 },
+      { x: thetaY, y: 1.0 },
+      { x: thetaY + p.a, y: 1.08 },
+      { x: thetaY + cDrop, y: Math.max(p.c, 0.05) },
+      { x: thetaY + p.b, y: Math.max(p.c, 0.05) },
+      { x: thetaY + p.b + 0.001, y: 0 }
+    ];
+
+    const yIO = 1.0 + (0.08 * (p.io / Math.max(p.a, 0.001)));
+    const yLS = p.ls <= p.a ? (1.0 + 0.08 * (p.ls / Math.max(p.a, 0.001))) : Math.max(p.c, 0.05);
+    const yCP = p.cp <= p.a ? (1.0 + 0.08 * (p.cp / Math.max(p.a, 0.001))) : Math.max(p.c, 0.05);
+
+    const perfPts = [
+      { x: thetaY + p.io, y: yIO },
+      { x: thetaY + p.ls, y: yLS },
+      { x: thetaY + p.cp, y: yCP }
+    ];
+
+    if (backboneChart) {
+      backboneChart.data.datasets[0].data = pts;
+      backboneChart.data.datasets[1].data = perfPts;
+      backboneChart.update(`none`);
+    }
+  }
+
+  function initBackboneChart() {
+    const canvas = document.getElementById(`chart-backbone`);
+    if (!canvas || typeof Chart === `undefined`) return;
+    const ctx = canvas.getContext(`2d`);
+    backboneChart = new Chart(ctx, {
+      type: `scatter`,
+      data: {
+        datasets: [
+          {
+            label: `Curva Backbone A-B-C-D-E`,
+            data: [],
+            showLine: true,
+            borderColor: getToken(`--data-1`),
+            backgroundColor: `transparent`,
+            borderWidth: 3,
+            pointRadius: 3,
+            tension: 0
+          },
+          {
+            label: `Criterios IO / LS / CP`,
+            data: [],
+            showLine: false,
+            pointBackgroundColor: [getToken(`--data-3`), getToken(`--data-2`), getToken(`--data-4`)],
+            pointBorderColor: getToken(`--on-surface`),
+            pointBorderWidth: 1.5,
+            pointRadius: 7
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            type: `linear`,
+            min: 0,
+            max: 0.09,
+            title: { display: true, text: `Rotación Total θ = θy + θp (rad)`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          },
+          y: {
+            min: 0,
+            max: 1.25,
+            title: { display: true, text: `Resistencia Normalizada Q / Qy`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          }
+        },
+        plugins: {
+          legend: { position: `top`, labels: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 11 } } }
+        }
+      }
+    });
+    updateBackbone();
+  }
+
+  /* ==================== SECCIÓN 03: MATRIZ COMPARATIVA ==================== */
+  const normMatrixRows = [
+    {
+      cat: `amenaza`,
+      param: `Niveles de Amenaza Sísmica`,
+      asce: `BSE-1E (20%/50a) y BSE-2E (5%/50a) para BPOE; BSE-1N / BSE-2N para BPON.`,
+      aci369: `Adopta los niveles de amenaza definidos en ASCE 41-17 Cap. 2.`,
+      aci562: `Sec. 4.3.3: BSE-1E (CP en SDC D/E/F); daño sustancial usa BSE-1E y BSE-2E.`,
+      nsr10: `Sismo diseño Tr=475a (10%/50a) ponderado por I; umbral A.12 en sismo frecuente.`,
+      fema: `BSE-1 (10%/50a) y BSE-2 (2%/50a) en FEMA 273/356.`
+    },
+    {
+      cat: `amenaza`,
+      param: `Objetivos de Desempeño`,
+      asce: `Pares (S-1..S-5, N-A..N-D) acoplados a Categoría de Riesgo I–IV.`,
+      aci369: `Define límites de rotación plástica en concreto para IO, LS y CP.`,
+      aci562: `Remite a ASCE 41 (LS para I–III y IO para IV bajo BSE-1E tras daño sísmico).`,
+      nsr10: `Seguridad de Vida para Grupo I; operación continua en Grupo IV (I=1.50).`,
+      fema: `Objetivo Básico de Seguridad (BSO): LS en BSE-1 y CP en BSE-2.`
+    },
+    {
+      cat: `conocimiento`,
+      param: `Factor de Incertidumbre (κ / φ)`,
+      asce: `κ = 1.00 (comprensivo) o κ = 0.75 (mínimo) según planos y ensayos.`,
+      aci369: `Exige κ = 1.00 con CV ≤ 20%; si CV > 20%, f_cE ≤ media − 1σ.`,
+      aci562: `Requiere evaluación de deterioro, corrosión y propiedades in situ.`,
+      nsr10: `Cap. A.10.2.2: producto φc (calidad diseño/obra) × φe (estado conservación).`,
+      fema: `Introdujo κ ∈ {0.75, 1.00}; FEMA 274 prohíbe κ=0.75 en no lineales.`
+    },
+    {
+      cat: `conocimiento`,
+      param: `Materiales Esperados vs Límite Inferior`,
+      asce: `Esperados (Q_CE) en acciones dúctiles; límite inferior (Q_CL) en frágiles.`,
+      aci369: `Regula muestreo de núcleos (evitando acero con END) y mortero sin retracción.`,
+      aci562: `Probable/esperado para evaluación de resistencia existente y reparación.`,
+      nsr10: `Usa resistencias nominales/ensayadas reducidas por φ de resistencia y φc·φe.`,
+      fema: `Tablas de propiedades por defecto históricas según año de construcción.`
+    },
+    {
+      cat: `rigidez`,
+      param: `Rigidez Efectiva Vigas (Ec I_eff)`,
+      asce: `0.3 EcIg (Tabla 10-5) a 0.5 EcIg según nivel de carga y agrietamiento.`,
+      aci369: `Tabla 5: 0.3 EcIg vigas no preesforzadas; 0.5 EcIg con compresión o T-beams.`,
+      aci562: `R6.5.3 exige incluir agrietamiento y efectos de segundo orden P-Δ.`,
+      nsr10: `Cap. C.8 / C.10: 0.35 Ig en vigas (análisis elástico de primer orden).`,
+      fema: `Tabla 6-5 FEMA 356: 0.5 EcIg en vigas no preesforzadas; EcIg en preesforzadas.`
+    },
+    {
+      cat: `rigidez`,
+      param: `Rigidez Efectiva Columnas (Ec I_eff)`,
+      asce: `0.7 EcIg (P ≥ 0.5 Ag f'c) a 0.3 EcIg (P ≤ 0.1 Ag f'c); lineal entre ambos.`,
+      aci369: `C3.1.2 advierte que bar slip aporta hasta 50% de Δy con P < 0.1 Ag f'c.`,
+      aci562: `Evalúa rigidez secante considerando deterioro de sección y recubrimiento.`,
+      nsr10: `Cap. C.10.10: 0.70 Ig en columnas para evaluación de estabilidad y derivas.`,
+      fema: `Tabla 6-5: 0.7 EcIg (P > 0.5 Ag f'c) y 0.5 EcIg (P < 0.3 Ag f'c).`
+    },
+    {
+      cat: `rigidez`,
+      param: `Rigidez Efectiva Muros Estructurales`,
+      asce: `0.5 EcIg (agrietado) o 0.8 EcIg (sin agrietar inspeccionado).`,
+      aci369: `C7.2.2: rango 0.15 EcIg a 0.50 EcIg compatible con análisis de fibras.`,
+      aci562: `Permite análisis elástico o no lineal calibrado por agrietamiento.`,
+      nsr10: `0.35 Ig (agrietado) o 0.70 Ig (sin agrietar) en análisis de derivas.`,
+      fema: `Tabla 6-5: 0.8 EcIg sin agrietar; 0.5 EcIg agrietado; 0.4 EcAw cortante.`
+    },
+    {
+      cat: `backbone`,
+      param: `Parámetros Backbone (a, b, c)`,
+      asce: `Adopta ecuaciones continuas de ACI 369.1 para columnas y vigas.`,
+      aci369: `Ecuaciones continuas f(N/Ag fcE, ρt, VyE/VCol0E); Fig. 1(c) para muros bajos.`,
+      aci562: `Remite a ASCE 41 cuando se usa análisis no lineal para rehabilitación.`,
+      nsr10: `No define curvas backbone explícitas; usa factor R de disipación de energía.`,
+      fema: `Tablas discretas con interpolación lineal entre condiciones extremas.`
+    },
+    {
+      cat: `backbone`,
+      param: `Factores m (Análisis Lineal)`,
+      asce: `Factores m específicos por elemento en Cap. 10 (con verificación DCR ≤ m·κ).`,
+      aci369: `Calibrados como m ≈ 0.75 (Δ_acept / Δy) consistentes con rotaciones plásticas.`,
+      aci562: `Uso mediante referencia directa a ASCE 41 en retrofits sísmicos.`,
+      nsr10: `Equivalencia conceptual: índice de sobreesfuerzo vs R reducido por deterioro.`,
+      fema: `Sec. 2.13 FEMA 273: definió formalmente m = 0.75 (Δ_acept / Δy).`
+    },
+    {
+      cat: `backbone`,
+      param: `Límites de Deriva de Entrepiso`,
+      asce: `Tabla C1-3 orientativa (pórticos ~1% IO, ~2% LS, ~4% CP).`,
+      aci369: `Controla por rotación plástica de elemento; deriva en muros bajos Fig. 1(c).`,
+      aci562: `Exige compatibilidad de deformaciones entre elemento nuevo y existente.`,
+      nsr10: `Límite obligatorio Cap. A.6.4: 1.0% pórticos/muros; 0.5% mampostería.`,
+      fema: `Valores guía similares a ASCE 41; criterio final gobernado por rotaciones.`
+    },
+    {
+      cat: `backbone`,
+      param: `Criterio Estadístico en NDP`,
+      asce: `Mínimo 11 registros; evaluación por el promedio de respuestas máximas.`,
+      aci369: `Comportamiento histerético cíclico calibrado experimentalmente.`,
+      aci562: `Aplica requisitos de ASCE 41 en análisis de historia en el tiempo.`,
+      nsr10: `Cap. A.5.4: exige mínimo 3 o 7 registros escalados (actualizado a 11 con ASCE 41).`,
+      fema: `Mínimo 3 registros (máximo) o 7 registros (promedio).`
+    },
+    {
+      cat: `backbone`,
+      param: `Interacción Suelo-Estructura (ISE)`,
+      asce: `Cap. 8 Tabla 8-4: parámetros no lineales de rotación en zapatas.`,
+      aci369: `Considera condiciones de apoyo en longitud de rótula y rigidez.`,
+      aci562: `R6.5.3 exige evaluar asentamientos diferenciales de cimentación.`,
+      nsr10: `Cap. A-2.2 / Fig. A-2.2-1: amortiguamiento de cimentación β0 y alargamiento T̃.`,
+      fema: `Cap. 4 FEMA 356 incluye resortes de Winkler no lineales y licuación.`
+    }
+  ];
+
+  function filterNormMatrix() {
+    const searchEl = document.getElementById(`inp-matrix-search`);
+    const catEl = document.getElementById(`sel-matrix-cat`);
+    const tbody = document.getElementById(`norm-matrix-body`);
+    const countMsg = document.getElementById(`matrix-count-msg`);
+    if (!searchEl || !catEl || !tbody) return;
+
+    const q = searchEl.value.toLowerCase().trim();
+    const cat = catEl.value;
+
+    const filtered = normMatrixRows.filter(function(r) {
+      const catOk = (cat === `all` || r.cat === cat);
+      const text = (r.param + ` ` + r.asce + ` ` + r.aci369 + ` ` + r.aci562 + ` ` + r.nsr10 + ` ` + r.fema).toLowerCase();
+      const searchOk = q === `` || text.indexOf(q) !== -1;
+      return catOk && searchOk;
+    });
+
+    tbody.innerHTML = ``;
+    if (filtered.length === 0) {
+      const tr = document.createElement(`tr`);
+      const td = document.createElement(`td`);
+      td.colSpan = 6;
+      td.textContent = `No se encontraron parámetros para el filtro aplicado. Limpie el campo de búsqueda o seleccione "Todas las categorías".`;
+      td.style.color = getToken(`--on-surface-variant`);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    } else {
+      filtered.forEach(function(r) {
+        const tr = document.createElement(`tr`);
+        [r.param, r.asce, r.aci369, r.aci562, r.nsr10, r.fema].forEach(function(cellText, idx) {
+          const td = document.createElement(`td`);
+          if (idx === 0) {
+            const strong = document.createElement(`strong`);
+            strong.textContent = cellText;
+            td.appendChild(strong);
+          } else {
+            td.textContent = cellText;
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+    if (countMsg) countMsg.textContent = `Mostrando ` + filtered.length + ` de ` + normMatrixRows.length + ` parámetros comparados.`;
+  }
+
+  /* ==================== SECCIÓN 04.1: PLASTIC HINGE CALC ==================== */
+  function calcPlasticHinge() {
+    const elL = document.getElementById(`inp-lp-L`);
+    const elFye = document.getElementById(`inp-lp-fye`);
+    const elDb = document.getElementById(`inp-lp-db`);
+    const elPhiy = document.getElementById(`inp-lp-phiy`);
+    const elPhiu = document.getElementById(`inp-lp-phiu`);
+    if (!elL || !elFye || !elDb || !elPhiy || !elPhiu) return;
+
+    const L = Math.max(parseFloat(elL.value) || 2200, 100);
+    const fye = Math.max(parseFloat(elFye.value) || 460, 100);
+    const db = Math.max(parseFloat(elDb.value) || 19, 6);
+    const phiy = Math.max(parseFloat(elPhiy.value) || 0.008, 0.0005);
+    const phiu = Math.max(parseFloat(elPhiu.value) || 0.075, phiy);
+
+    const lpFormula = 0.08 * L + 0.022 * fye * db;
+    const lpMin = 0.044 * fye * db;
+    const lpAdopt = Math.max(lpFormula, lpMin);
+    const thetaP = (phiu - phiy) * (lpAdopt / 1000.0);
+
+    const outLp = document.getElementById(`out-lp-val`);
+    const outMin = document.getElementById(`out-lp-min`);
+    const outAd = document.getElementById(`out-lp-adopt`);
+    const outTh = document.getElementById(`out-thetap`);
+
+    if (outLp) outLp.textContent = Math.round(lpFormula) + ` mm`;
+    if (outMin) outMin.textContent = Math.round(lpMin) + ` mm`;
+    if (outAd) outAd.textContent = Math.round(lpAdopt) + ` mm`;
+    if (outTh) outTh.textContent = thetaP.toFixed(4) + ` rad`;
+  }
+
+  /* ==================== SECCIÓN 04.2: TAKEDA HYSTERESIS ==================== */
+  let takedaChart = null;
+
+  function updateTakeda() {
+    const elA = document.getElementById(`rng-alpha`);
+    const elB = document.getElementById(`rng-beta`);
+    const elM = document.getElementById(`rng-mu`);
+    if (!elA || !elB || !elM) return;
+
+    const alpha = parseFloat(elA.value);
+    const beta = parseFloat(elB.value);
+    const mu = parseFloat(elM.value);
+
+    const lA = document.getElementById(`lbl-alpha`);
+    const lB = document.getElementById(`lbl-beta`);
+    const lM = document.getElementById(`lbl-mu`);
+    if (lA) lA.textContent = alpha.toFixed(2);
+    if (lB) lB.textContent = beta.toFixed(2);
+    if (lM) lM.textContent = mu.toFixed(1);
+
+    const kuRatio = Math.pow(1.0 / mu, alpha);
+    const lossPct = (1.0 - kuRatio) * 100.0;
+
+    const outKu = document.getElementById(`out-ku-ratio`);
+    const outLoss = document.getElementById(`out-ku-loss`);
+    if (outKu) outKu.textContent = kuRatio.toFixed(3);
+    if (outLoss) outLoss.textContent = `−` + lossPct.toFixed(1) + `%`;
+
+    // Generate Takeda normalized cycle (x = d/dy, y = Q/Qy)
+    const hard = 0.03; // 3% post-yield hardening
+    const qPeakPos = 1.0 + hard * (mu - 1.0);
+    const xZeroPos = mu - (qPeakPos / kuRatio);
+
+    // Reloading toward negative peak (-mu, -qPeakPos) modulated by beta
+    const xReloadTargetNeg = -mu + beta * (mu - 1.0) * 0.35;
+    const qReloadNeg = -1.0 - hard * (Math.abs(xReloadTargetNeg) - 1.0);
+
+    const xZeroNeg = -mu + (qPeakPos / kuRatio);
+    const xReloadTargetPos = mu - beta * (mu - 1.0) * 0.35;
+    const qReloadPos = 1.0 + hard * (Math.abs(xReloadTargetPos) - 1.0);
+
+    const takedaPts = [
+      { x: 0, y: 0 },
+      { x: 1.0, y: 1.0 },
+      { x: mu, y: qPeakPos },
+      { x: xZeroPos, y: 0 },
+      { x: xReloadTargetNeg, y: qReloadNeg },
+      { x: -mu, y: -qPeakPos },
+      { x: xZeroNeg, y: 0 },
+      { x: xReloadTargetPos, y: qReloadPos },
+      { x: mu, y: qPeakPos }
+    ];
+
+    const eppPts = [
+      { x: 0, y: 0 },
+      { x: 1.0, y: 1.0 },
+      { x: mu, y: 1.0 },
+      { x: mu - 1.0, y: 0 },
+      { x: mu - 2.0, y: -1.0 },
+      { x: -mu, y: -1.0 },
+      { x: -mu + 1.0, y: 0 },
+      { x: -mu + 2.0, y: 1.0 },
+      { x: mu, y: 1.0 }
+    ];
+
+    if (takedaChart) {
+      takedaChart.data.datasets[0].data = takedaPts;
+      takedaChart.data.datasets[1].data = eppPts;
+      takedaChart.update(`none`);
+    }
+  }
+
+  function initTakedaChart() {
+    const canvas = document.getElementById(`chart-takeda`);
+    if (!canvas || typeof Chart === `undefined`) return;
+    const ctx = canvas.getContext(`2d`);
+    takedaChart = new Chart(ctx, {
+      type: `scatter`,
+      data: {
+        datasets: [
+          {
+            label: `Takeda (Con Degradación ku)`,
+            data: [],
+            showLine: true,
+            borderColor: getToken(`--data-1`),
+            backgroundColor: `transparent`,
+            borderWidth: 3,
+            pointRadius: 2.5,
+            tension: 0
+          },
+          {
+            label: `Elastoplástico Ideal (Contexto)`,
+            data: [],
+            showLine: true,
+            borderColor: getToken(`--data-context`),
+            backgroundColor: `transparent`,
+            borderWidth: 1.5,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            tension: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            type: `linear`,
+            min: -6.5,
+            max: 6.5,
+            title: { display: true, text: `Ductilidad d / dy`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          },
+          y: {
+            min: -1.4,
+            max: 1.4,
+            title: { display: true, text: `Fuerza Normalizada Q / Qy`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          }
+        },
+        plugins: {
+          legend: { position: `top`, labels: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 11 } } }
+        }
+      }
+    });
+    updateTakeda();
+  }
+
+  /* ==================== SECCIÓN 04.3: PUSHOVER & TARGET DISPLACEMENT ==================== */
+  let pushoverChart = null;
+
+  function updatePushover() {
+    const elTe = document.getElementById(`inp-po-te`);
+    const elSa = document.getElementById(`inp-po-sa`);
+    const elC0 = document.getElementById(`inp-po-c0`);
+    const elC1 = document.getElementById(`inp-po-c1`);
+    const elC2 = document.getElementById(`inp-po-c2`);
+    const elH = document.getElementById(`inp-po-h`);
+    if (!elTe || !elSa || !elC0 || !elC1 || !elC2 || !elH) return;
+
+    const Te = Math.max(parseFloat(elTe.value) || 0.85, 0.05);
+    const Sa = Math.max(parseFloat(elSa.value) || 0.55, 0.01);
+    const C0 = Math.max(parseFloat(elC0.value) || 1.30, 0.8);
+    const C1 = Math.max(parseFloat(elC1.value) || 1.05, 1.0);
+    const C2 = Math.max(parseFloat(elC2.value) || 1.10, 1.0);
+    const Hn = Math.max(parseFloat(elH.value) || 18, 3);
+
+    const g = 9.81;
+    const deltaT = C0 * C1 * C2 * Sa * Math.pow(Te / (2 * Math.PI), 2) * g;
+    const driftPct = (deltaT / Hn) * 100.0;
+
+    const outDt = document.getElementById(`out-deltat`);
+    const outDr = document.getElementById(`out-global-drift`);
+    const outSt = document.getElementById(`out-po-state`);
+
+    if (outDt) outDt.textContent = deltaT.toFixed(3) + ` m`;
+    if (outDr) outDr.textContent = driftPct.toFixed(2) + `%`;
+    if (outSt) {
+      if (driftPct <= 1.0) {
+        outSt.textContent = `Rango Estable (≤ 1.0% NSR-10)`;
+        outSt.style.color = getToken(`--positive`);
+      } else if (driftPct <= 2.0) {
+        outSt.textContent = `Rango Dúctil LS (1.0%–2.0%)`;
+        outSt.style.color = getToken(`--warning`);
+      } else {
+        outSt.textContent = `Alerta: Deriva > 2.0% (Revisar Refuerzo)`;
+        outSt.style.color = getToken(`--error`);
+      }
+    }
+
+    // Representative capacity curve scaled to Hn
+    const dy = 0.004 * Hn;
+    const dCap = 0.022 * Hn;
+    const dDrop = 0.025 * Hn;
+    const dRes = 0.032 * Hn;
+
+    const capPts = [
+      { x: 0, y: 0 },
+      { x: dy * 0.55, y: 0.14 },
+      { x: dy, y: 0.22 },
+      { x: dy * 1.8, y: 0.26 },
+      { x: dCap, y: 0.275 },
+      { x: dDrop, y: 0.11 },
+      { x: dRes, y: 0.10 }
+    ];
+
+    const bilinPts = [
+      { x: 0, y: 0 },
+      { x: dy * 1.15, y: 0.255 },
+      { x: dCap, y: 0.275 }
+    ];
+
+    // Interpolate V/W at deltaT
+    let vwAtTarget = 0.26;
+    for (let i = 0; i < capPts.length - 1; i++) {
+      if (deltaT >= capPts[i].x && deltaT <= capPts[i + 1].x) {
+        const t = (deltaT - capPts[i].x) / (capPts[i + 1].x - capPts[i].x);
+        vwAtTarget = capPts[i].y + t * (capPts[i + 1].y - capPts[i].y);
+        break;
+      } else if (deltaT > capPts[capPts.length - 1].x) {
+        vwAtTarget = 0.05;
+      }
+    }
+
+    if (pushoverChart) {
+      pushoverChart.data.datasets[0].data = capPts;
+      pushoverChart.data.datasets[1].data = bilinPts;
+      pushoverChart.data.datasets[2].data = [{ x: deltaT, y: vwAtTarget }];
+      pushoverChart.options.scales.x.max = Math.max(dRes * 1.1, deltaT * 1.25);
+      pushoverChart.update(`none`);
+    }
+  }
+
+  function initPushoverChart() {
+    const canvas = document.getElementById(`chart-pushover`);
+    if (!canvas || typeof Chart === `undefined`) return;
+    const ctx = canvas.getContext(`2d`);
+    pushoverChart = new Chart(ctx, {
+      type: `scatter`,
+      data: {
+        datasets: [
+          {
+            label: `Curva Pushover (C-D Suavizada)`,
+            data: [],
+            showLine: true,
+            borderColor: getToken(`--data-1`),
+            backgroundColor: `transparent`,
+            borderWidth: 3,
+            pointRadius: 2.5,
+            tension: 0.1
+          },
+          {
+            label: `Idealización Bilineal (Ke)`,
+            data: [],
+            showLine: true,
+            borderColor: getToken(`--data-context`),
+            backgroundColor: `transparent`,
+            borderWidth: 2,
+            borderDash: [5, 4],
+            pointRadius: 0
+          },
+          {
+            label: `Desplazamiento Objetivo δt`,
+            data: [],
+            showLine: false,
+            pointBackgroundColor: getToken(`--data-2`),
+            pointBorderColor: getToken(`--on-surface`),
+            pointBorderWidth: 2,
+            pointRadius: 8
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            type: `linear`,
+            min: 0,
+            max: 0.65,
+            title: { display: true, text: `Desplazamiento de Techo δ (m)`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          },
+          y: {
+            min: 0,
+            max: 0.35,
+            title: { display: true, text: `Cortante Basal V / W`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          }
+        },
+        plugins: {
+          legend: { position: `top`, labels: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 11 } } }
+        }
+      }
+    });
+    updatePushover();
+  }
+
+  /* ==================== SECCIÓN 05.2: NDP SPECTRUM & VELOCITY PULSE ==================== */
+  let spectrumChart = null;
+  let velocityChart = null;
+
+  const periods = [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.65, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.5, 3.0];
+  // Espectro de sitio cenizas alofanicas Armenia (meseta ampliada en T = 0.35s - 1.15s)
+  const targetSa = [0.38, 0.55, 0.72, 0.88, 0.96, 1.02, 1.02, 0.98, 0.89, 0.78, 0.65, 0.54, 0.45, 0.38, 0.33, 0.24, 0.19];
+  // Registro local Sismo Choco 2026 sin escalar (pico de cuenca alofanica en 0.65s - 1.0s)
+  const rawRecordSa = [0.31, 0.44, 0.56, 0.69, 0.78, 0.82, 0.88, 0.94, 0.92, 0.80, 0.62, 0.47, 0.39, 0.31, 0.26, 0.19, 0.15];
+
+  function updateSpectrumChart() {
+    const rTmin = document.getElementById(`rng-tmin`);
+    const rTmax = document.getElementById(`rng-tmax`);
+    const rSf = document.getElementById(`rng-sf`);
+    const selMethod = document.getElementById(`sel-scale-method`);
+    if (!rTmin || !rTmax || !rSf || !selMethod) return;
+
+    const tMin = parseFloat(rTmin.value);
+    const tMax = Math.max(parseFloat(rTmax.value), tMin + 0.15);
+    const sf = parseFloat(rSf.value);
+    const method = selMethod.value;
+
+    const lTmin = document.getElementById(`lbl-tmin`);
+    const lTmax = document.getElementById(`lbl-tmax`);
+    const lSf = document.getElementById(`lbl-sf`);
+    if (lTmin) lTmin.textContent = tMin.toFixed(2) + ` s`;
+    if (lTmax) lTmax.textContent = tMax.toFixed(2) + ` s`;
+    if (lSf) lSf.textContent = sf.toFixed(2);
+
+    const bandStart = 0.2 * tMin;
+    const bandEnd = 1.5 * tMax;
+
+    // Compute scaled spectrum
+    const scaledSa = periods.map(function(T, idx) {
+      if (method === `amplitude`) {
+        return rawRecordSa[idx] * sf;
+      } else {
+        // Wavelets match tightly inside band toward target
+        if (T >= bandStart && T <= bandEnd) {
+          return targetSa[idx] * (0.98 + 0.03 * Math.sin(T * 7));
+        }
+        return rawRecordSa[idx] * sf;
+      }
+    });
+
+    // Check mean ratio in [0.2 Tmin, 1.5 Tmax]
+    let sumRatio = 0;
+    let countInBand = 0;
+    for (let i = 0; i < periods.length; i++) {
+      if (periods[i] >= bandStart && periods[i] <= bandEnd) {
+        sumRatio += scaledSa[i] / targetSa[i];
+        countInBand++;
+      }
+    }
+    const meanRatio = countInBand > 0 ? (sumRatio / countInBand) : 1.0;
+
+    // Update status banner
+    const banner = document.getElementById(`ndp-status-banner`);
+    const bannerText = document.getElementById(`ndp-status-text`);
+    if (banner && bannerText) {
+      if (sf < 1.0 && method === `amplitude`) {
+        banner.className = `status-banner err`;
+        bannerText.textContent = `Advertencia Crítica: SF = ` + sf.toFixed(2) + ` < 1.00. Prohibido desamplificar señales reales locales sobre cenizas alofánicas (Sismo Chocó 2026).`;
+      } else if (method === `wavelets`) {
+        banner.className = `status-banner warn`;
+        bannerText.textContent = `Precaución por Wavelets: El ajuste espectral artificial puede degradar o eliminar pulsos coherentes de velocidad (PGV) en cenizas alofánicas.`;
+      } else if (meanRatio < 0.90) {
+        banner.className = `status-banner warn`;
+        bannerText.textContent = `Sub-escalado en banda [` + bandStart.toFixed(2) + `s, ` + bandEnd.toFixed(2) + `s]: Relación media = ` + (meanRatio * 100).toFixed(1) + `% (< 90% objetivo). Incremente SF.`;
+      } else {
+        banner.className = `status-banner ok`;
+        bannerText.textContent = `Cumple: SF = ` + sf.toFixed(2) + ` ≥ 1.0 y relación media en [` + bandStart.toFixed(2) + `s, ` + bandEnd.toFixed(2) + `s] = ` + (meanRatio * 100).toFixed(1) + `% (≥ 90%). Pulsos de velocidad preservados.`;
+      }
+    }
+
+    // Highlight band array
+    const bandHeight = periods.map(function(T) {
+      return (T >= bandStart && T <= bandEnd) ? 1.55 : null;
+    });
+
+    if (spectrumChart) {
+      spectrumChart.data.datasets[0].data = targetSa;
+      spectrumChart.data.datasets[1].data = scaledSa;
+      spectrumChart.data.datasets[2].data = rawRecordSa;
+      spectrumChart.data.datasets[3].data = bandHeight;
+      spectrumChart.update(`none`);
+    }
+
+    // Velocity pulse comparison chart
+    const timeArr = [];
+    const velBase = [];
+    const velMod = [];
+    for (let t = 0; t <= 25; t += 0.5) {
+      timeArr.push(t.toFixed(1));
+      const env = Math.exp(-Math.pow((t - 9.0) / 3.2, 2));
+      const pulse = 38 * env * Math.sin(1.8 * (t - 7.5)) + 7 * Math.exp(-Math.pow((t - 15) / 4, 2)) * Math.sin(3.4 * t);
+      velBase.push(pulse * sf);
+      if (method === `amplitude`) {
+        velMod.push(pulse * sf);
+      } else {
+        // Wavelets disperse coherent velocity pulse into broadband ripples
+        const dispersed = 21 * Math.exp(-Math.pow((t - 10.5) / 5.2, 2)) * Math.sin(3.1 * (t - 6.0)) + 9 * Math.sin(5.8 * t) * Math.exp(-Math.pow((t - 13) / 6, 2));
+        velMod.push(dispersed);
+      }
+    }
+
+    const velNote = document.getElementById(`vel-note`);
+    if (velNote) {
+      velNote.textContent = method === `amplitude`
+        ? `Amplitude Scaling multiplica la amplitud por SF = ` + sf.toFixed(2) + ` manteniendo intacta la forma y energía del pulso de velocidad.`
+        : `Wavelets altera el contenido de fase y dispersa el pulso principal de velocidad, reduciendo artificialmente la demanda impulsiva PGV.`;
+    }
+
+    if (velocityChart) {
+      velocityChart.data.labels = timeArr;
+      velocityChart.data.datasets[0].data = velMod;
+      velocityChart.data.datasets[1].data = velBase;
+      velocityChart.update(`none`);
+    }
+  }
+
+  function initSpectrumCharts() {
+    const cSpec = document.getElementById(`chart-spectrum`);
+    const cVel = document.getElementById(`chart-velocity`);
+    if (!cSpec || !cVel || typeof Chart === `undefined`) return;
+
+    spectrumChart = new Chart(cSpec.getContext(`2d`), {
+      type: `line`,
+      data: {
+        labels: periods.map(function(p) { return p.toFixed(2); }),
+        datasets: [
+          {
+            label: `Espectro Objetivo de Sitio (Armenia)`,
+            data: [],
+            borderColor: getToken(`--data-4`),
+            borderWidth: 2.5,
+            borderDash: [6, 4],
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: `Registro Escalado (Chocó 2026)`,
+            data: [],
+            borderColor: getToken(`--data-1`),
+            borderWidth: 3,
+            pointRadius: 2.5,
+            tension: 0.25
+          },
+          {
+            label: `Registro Original Sin Escalar`,
+            data: [],
+            borderColor: getToken(`--data-context`),
+            borderWidth: 1.5,
+            pointRadius: 0,
+            tension: 0.25
+          },
+          {
+            label: `Banda [0.2 Tmin, 1.5 Tmax]`,
+            data: [],
+            borderColor: `transparent`,
+            backgroundColor: getToken(`--band-fill`),
+            fill: `origin`,
+            pointRadius: 0,
+            stepped: true
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            title: { display: true, text: `Periodo T (s)`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          },
+          y: {
+            min: 0,
+            max: 1.6,
+            title: { display: true, text: `Sa (g)`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          }
+        },
+        plugins: {
+          legend: { position: `top`, labels: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 10.5 } } }
+        }
+      }
+    });
+
+    velocityChart = new Chart(cVel.getContext(`2d`), {
+      type: `line`,
+      data: {
+        labels: [],
+        datasets: [
+          {
+            label: `Velocidad Resultante del Método`,
+            data: [],
+            borderColor: getToken(`--data-2`),
+            borderWidth: 2.5,
+            pointRadius: 0,
+            tension: 0.3
+          },
+          {
+            label: `Pulso Original Escalado (Amplitude Scaling)`,
+            data: [],
+            borderColor: getToken(`--data-context`),
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            title: { display: true, text: `Tiempo t (s)`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          },
+          y: {
+            min: -75,
+            max: 75,
+            title: { display: true, text: `Velocidad V (cm/s)`, font: { family: `'Geist Mono', monospace`, size: 11 } },
+            grid: { color: getToken(`--outline-variant`) }
+          }
+        },
+        plugins: {
+          legend: { position: `top`, labels: { font: { family: `'Plus Jakarta Sans', sans-serif`, size: 10.5 } } }
+        }
+      }
+    });
+
+    updateSpectrumChart();
+  }
+
+  /* ==================== INIT ON LOAD ==================== */
+  document.addEventListener(`DOMContentLoaded`, function() {
+    if (typeof renderMathInElement === `function`) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: `$$`, right: `$$`, display: true },
+          { left: `$`, right: `$`, display: false }
+        ],
+        throwOnError: false
+      });
+    }
+    if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+      lucide.createIcons();
+    }
+
+    updatePerformanceMatrix();
+    calcKnowledgeFactor();
+    selectAnalysisMethod();
+    filterNormMatrix();
+    calcPlasticHinge();
+    initBackboneChart();
+    initTakedaChart();
+    initPushoverChart();
+    initSpectrumCharts();
+  });
+</script>
+</body>
+</html>
