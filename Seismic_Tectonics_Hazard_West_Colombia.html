@@ -166,6 +166,16 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
+    a.standard-reference {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+    }
+    a.standard-reference:hover,
+    a.standard-reference:focus-visible {
+      color: var(--secondary);
+    }
 
     /* Typography */
     h1.title {
@@ -870,7 +880,6 @@
           <h4 id="norm-title" style="margin: var(--space-xs) 0; font-family: var(--font-headline); font-size: 1.2rem;">ASCE/SEI 41-17 — Seismic Evaluation and Retrofit of Existing Buildings</h4>
           <p id="norm-desc" style="margin: 0 0 var(--space-sm) 0;">Define el marco completo de evaluación en tres niveles (Tier 1 Screening, Tier 2 Deficiencia, Tier 3 Sistemático), los niveles de desempeño estructural (S-1 a S-5) y no estructural (N-A a N-D), los cuatro procedimientos de análisis (LSP, LDP, NSP, NDP) y los factores de confiabilidad $\gamma$ para acciones frágiles.</p>
           <p id="norm-link" style="margin: 0; font-family: var(--font-label); font-size: 0.8rem; color: var(--secondary);">Articulación: En concreto reforzado, el Capítulo 10 remite a las formulaciones continuas calibradas de ACI 369.1M-17.</p>
-          <p style="margin: var(--space-xs) 0 0;"><a id="norm-pdf" href="Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf" target="_blank" rel="noopener noreferrer">Abrir PDF de ASCE/SEI 41-17 ↗</a></p>
         </div>
       </div>
 
@@ -1018,7 +1027,7 @@
           </div>
         </div>
         <p style="font-size: 0.92rem; margin: 0 0 var(--space-sm) 0;">
-          Según <strong>ACI 369.1M-17 Sec. 2.2.3.2 y 2.2.4.2</strong>, la extracción de núcleos debe ir precedida de localización no destructiva del acero para evitar cortar barras y rellenarse con mortero sin retracción. Si el coeficiente de variación supera el 20% ($CV > 20\%$), la resistencia esperada del concreto se limita a $\bar{f}_c - 1\sigma$.
+          Según <strong>ACI 369.1M-17 Sec. 2.2.3.2</strong> y <strong>ACI 369.1M-17 Sec. 2.2.4.2</strong>, la extracción de núcleos debe ir precedida de localización no destructiva del acero para evitar cortar barras y rellenarse con mortero sin retracción. Si el coeficiente de variación supera el 20% ($CV > 20\%$), la resistencia esperada del concreto se limita a $\bar{f}_c - 1\sigma$.
         </p>
         <div class="table-wrap">
           <table class="dossier-table">
@@ -1197,7 +1206,7 @@
           <div class="chart-box">
             <canvas id="chart-backbone"></canvas>
           </div>
-          <p class="chart-source">Fuente: ACI 369.1M-17 Sec. 7.2.2.2 y Tabla 8 (columnas rectangulares con $f_{ytE}/f_{cE} \approx 15$).</p>
+          <p class="chart-source">Fuente: ACI 369.1M-17 Sec. 7.2.2.2 y ACI 369.1M-17 Tabla 8 (columnas rectangulares con $f_{ytE}/f_{cE} \approx 15$).</p>
         </div>
       </div>
     </div>
@@ -1904,10 +1913,10 @@
   <footer class="dossier-footer">
     <p style="margin: 0 0 var(--space-xs) 0;">
       <strong>Fuentes Técnicas de Referencia:</strong>
-      <a href="Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf" target="_blank" rel="noopener noreferrer">ASCE/SEI 41-17</a> (<em>Seismic Evaluation and Retrofit of Existing Buildings</em>);
-      <a href="Capitulos/ACI%203691m-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf" target="_blank" rel="noopener noreferrer">ACI 369.1M-17</a> (<em>Seismic Evaluation and Retrofit of Existing Concrete Buildings</em>);
-      <a href="Capitulos/ACI%20562-Repair%20St%20Concrete-190521.pdf" target="_blank" rel="noopener noreferrer">ACI 562-19</a> (<em>Assessment, Repair, and Rehabilitation of Existing Concrete Structures</em>);
-      <a href="Capitulos/Titulo-A-NSR-10_Decrypted.PDF" target="_blank" rel="noopener noreferrer">Reglamento Colombiano NSR-10</a> (Capítulos A.6, A.10 y A.12);
+      <a href="Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf#page=1" target="_blank" rel="noopener noreferrer">ASCE/SEI 41-17</a> (<em>Seismic Evaluation and Retrofit of Existing Buildings</em>);
+      <a href="Capitulos/ACI%203691m-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf#page=1" target="_blank" rel="noopener noreferrer">ACI 369.1M-17</a> (<em>Seismic Evaluation and Retrofit of Existing Concrete Buildings</em>);
+      <a href="Capitulos/ACI%20562-Repair%20St%20Concrete-190521.pdf#page=1" target="_blank" rel="noopener noreferrer">ACI 562-19</a> (<em>Assessment, Repair, and Rehabilitation of Existing Concrete Structures</em>);
+      <a href="Capitulos/Titulo-A-NSR-10_Decrypted.PDF#page=1" target="_blank" rel="noopener noreferrer">Reglamento Colombiano NSR-10</a> (Capítulos A.6, A.10 y A.12);
       FEMA 273, FEMA 274, FEMA 356 y FEMA 547; estudios sismotectónicos del Eje Cafetero, Abanico Quindío–Risaralda (Espinosa) y zonificación geodinámica de Armenia.
     </p>
     <p style="margin: 0;">
@@ -1924,38 +1933,190 @@
   }
 
   /* ==================== SECCIÓN 01: NORM EXPLORER ==================== */
+  const standardPdfFiles = {
+    asce: `ASCE41-17-Seismic evaluation and retrofit concrete buildings.pdf`,
+    aci369: `ACI 3691m-17-Seismic evaluation and retrofit concrete buildings.pdf`,
+    aci562: `ACI 562-Repair St Concrete-190521.pdf`,
+    nsr10: `Titulo-A-NSR-10_Decrypted.PDF`
+  };
+
+  const standardCitationRules = [
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*(?:C\s*)?7\.5\.3\.2\.3\b/gi, standard: `asce`, page: 487 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*\(?\s*(?:Sec(?:tion)?\.?\s*)?6\.2\.4\b/gi, standard: `asce`, page: 107 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*\(?\s*(?:Sec(?:tion)?\.?\s*)?7\.3\.1\b/gi, standard: `asce`, page: 116 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*\(?\s*(?:Sec(?:tion)?\.?\s*)?7\.3\.2\b/gi, standard: `asce`, page: 117 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*\(?\s*(?:Sec(?:tion)?\.?\s*)?7\.4\.4\b/gi, standard: `asce`, page: 123 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*(?:Table|Tabla)\s*2[-–]3\b/gi, standard: `asce`, page: 72 },
+    { pattern: /\b(?:Table|Tabla)\s*2[-–]3\s*(?:(?:of|de)\s*)?ASCE(?:\/SEI)?\s*41(?:-17)?\b/gi, standard: `asce`, page: 72 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*(?:Table|Tabla)\s*10[-–]5\b/gi, standard: `asce`, page: 194 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*(?:Table|Tabla)\s*8[-–]4\b/gi, standard: `asce`, page: 138 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*(?:Eq(?:uation)?\.?\s*)?\(?7[-–]28\)?\b/gi, standard: `asce`, page: 122 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41-17\s*(?:Chapter|Cap(?:itulo)?\.?)\s*2\b/gi, standard: `asce`, page: 70 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\s*(?:Sec(?:tion)?\.?\s*)?2\.2\.3\.2\b/gi, standard: `aci369`, page: 10 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\s*(?:Sec(?:tion)?\.?\s*)?2\.2\.4\.2\b/gi, standard: `aci369`, page: 12 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\s*(?:C\s*)?3\.1\.2\b/gi, standard: `aci369`, page: 20 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\s*(?:Table|Tabla)\s*5\b/gi, standard: `aci369`, page: 21 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\s*(?:Table|Tabla)\s*8\b/gi, standard: `aci369`, page: 29 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\s*(?:Sec(?:tion)?\.?\s*)?7\.2\.2\.2\b/gi, standard: `aci369`, page: 70 },
+    { pattern: /\b(?:Fig(?:ure)?\.?\s*1\s*\(a\)\s*ACI\s*369\.1M?(?:-17)?|ACI\s*369\.1M?(?:-17)?\s*Fig(?:ure)?\.?\s*1\s*\(a\))/gi, standard: `aci369`, page: 74 },
+    { pattern: /\bACI\s*562(?:-19)?\s*(?:Sec(?:tion)?\.?\s*)?4\.3\.3\b/gi, standard: `aci562`, page: 31 },
+    { pattern: /\bR6\.5\.3\b/gi, standard: `aci562`, page: 47 },
+    { pattern: /\bA\.10\.2\.2\b/gi, standard: `nsr10`, page: 112 },
+    { pattern: /\bA\.10\.3\.[34]\b/gi, standard: `nsr10`, page: 115 },
+    { pattern: /\bA\.10\.3(?:\.[12])?\b/gi, standard: `nsr10`, page: 112 },
+    { pattern: /\bA\.10\.9(?:\.\d)?\b/gi, standard: `nsr10`, page: 121 },
+    { pattern: /\bA\.10\b(?!\.\d)/gi, standard: `nsr10`, page: 112 },
+    { pattern: /\bA\.6\.4\b/gi, standard: `nsr10`, page: 88 },
+    { pattern: /\bA\.12\b/gi, standard: `nsr10`, page: 129 },
+    { pattern: /\bA\.5\.4\b/gi, standard: `nsr10`, page: 81 },
+    { pattern: /\b(?:Fig(?:ure)?\.?\s*)?A[-–]2\.2[-–]1\b/gi, standard: `nsr10`, page: 157 },
+    { pattern: /\bASCE(?:\/SEI)?\s*41(?:-17)?\b/gi, standard: `asce`, page: 1 },
+    { pattern: /\bACI\s*369\.1M?(?:-17)?\b/gi, standard: `aci369`, page: 1 },
+    { pattern: /\bACI\s*562(?:-19)?\b/gi, standard: `aci562`, page: 1 },
+    { pattern: /\bNSR-10\b/gi, standard: `nsr10`, page: 1 }
+  ];
+
+  function standardPdfUrl(standard, page) {
+    return `Capitulos/${encodeURIComponent(standardPdfFiles[standard])}#page=${page}`;
+  }
+
+  function normMatrixPage(standard, text, row) {
+    if (standard === `asce`) {
+      if (/Table 10-5/i.test(text)) return 194;
+      if (/Table 2-3/i.test(text)) return 72;
+      if (/Table 8-4/i.test(text)) return 138;
+      if (/7\.3\.1/i.test(text)) return 116;
+      if (/7\.3\.2/i.test(text)) return 117;
+      if (row.cat === `amenaza`) return 70;
+      if (row.cat === `conocimiento`) return 107;
+      if (row.cat === `rigidez`) return 194;
+      if (/registros|NDP/i.test(row.param)) return 123;
+      if (/cimientos|suelo/i.test(row.param)) return 138;
+      return 1;
+    }
+    if (standard === `aci369`) {
+      if (/2\.2\.3\.2/i.test(text)) return 10;
+      if (/2\.2\.4\.2/i.test(text)) return 12;
+      if (/C3\.1\.2/i.test(text)) return 20;
+      if (/Table 5/i.test(text)) return 21;
+      if (/Table 8/i.test(text)) return 29;
+      if (/C7\.2\.2/i.test(text)) return 68;
+      if (/7\.2\.2/i.test(text)) return 70;
+      if (row.cat === `conocimiento`) return 12;
+      if (row.cat === `rigidez`) return 21;
+      if (row.cat === `backbone`) return 29;
+      return 1;
+    }
+    if (standard === `aci562`) {
+      if (/4\.3\.3/i.test(text)) return 31;
+      if (/R6\.5\.3/i.test(text)) return 47;
+      if (row.cat === `amenaza`) return 31;
+      return 1;
+    }
+    if (standard === `nsr10`) {
+      if (/A\.10\.9/i.test(text)) return 121;
+      if (/A\.10\.2\.2|A\.10\b/i.test(text)) return 112;
+      if (/A\.6\.4/i.test(text)) return 88;
+      if (/A\.12/i.test(text)) return 129;
+      if (/A\.5\.4/i.test(text)) return 81;
+      if (/A[-–]2\.2/i.test(text)) return 157;
+      if (row.cat === `amenaza` || row.cat === `conocimiento`) return 112;
+      return 1;
+    }
+    return 1;
+  }
+
+  function linkStandardTextNode(node) {
+    const text = node.nodeValue;
+    const parent = node.parentElement;
+    if (!parent || !text || !text.trim() || parent.closest(`a, button, select, option, script, style, textarea`)) return;
+
+    const matches = [];
+    standardCitationRules.forEach(function(rule, priority) {
+      rule.pattern.lastIndex = 0;
+      let match;
+      while ((match = rule.pattern.exec(text)) !== null) {
+        matches.push({
+          start: match.index,
+          end: match.index + match[0].length,
+          value: match[0],
+          standard: rule.standard,
+          page: rule.page,
+          priority: priority
+        });
+        if (match[0].length === 0) rule.pattern.lastIndex++;
+      }
+    });
+    if (!matches.length) return;
+
+    matches.sort(function(a, b) {
+      return a.start - b.start || a.priority - b.priority || b.end - a.end;
+    });
+    const fragment = document.createDocumentFragment();
+    let cursor = 0;
+    matches.forEach(function(match) {
+      if (match.start < cursor) return;
+      if (match.start > cursor) fragment.appendChild(document.createTextNode(text.slice(cursor, match.start)));
+      const link = document.createElement(`a`);
+      link.className = `standard-reference`;
+      link.href = standardPdfUrl(match.standard, match.page);
+      link.target = `_blank`;
+      link.rel = `noopener noreferrer`;
+      link.textContent = match.value;
+      link.setAttribute(`aria-label`, `${match.value}; abrir PDF, página ${match.page}`);
+      fragment.appendChild(link);
+      cursor = match.end;
+    });
+    if (cursor < text.length) fragment.appendChild(document.createTextNode(text.slice(cursor)));
+    if (cursor > 0) node.parentNode.replaceChild(fragment, node);
+  }
+
+  function linkStandardReferences(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(linkStandardTextNode);
+  }
+
+  linkStandardReferences(document.body);
+  const standardReferenceObserver = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      if (mutation.type === `characterData`) linkStandardTextNode(mutation.target);
+      mutation.addedNodes && mutation.addedNodes.forEach(function(added) {
+        if (added.nodeType === Node.TEXT_NODE) linkStandardTextNode(added);
+        else if (added.nodeType === Node.ELEMENT_NODE && !added.matches(`a, button, select, option, script, style, textarea`)) {
+          linkStandardReferences(added);
+        }
+      });
+    });
+  });
+  standardReferenceObserver.observe(document.body, { childList: true, characterData: true, subtree: true });
+
   const normData = {
     asce: {
       tag: `ESTÁNDAR RECTOR DE DESEMPEÑO`,
       title: `ASCE/SEI 41-17 — Seismic Evaluation and Retrofit of Existing Buildings`,
       desc: `Define el marco completo de evaluación en tres niveles (Tier 1 Screening, Tier 2 por deficiencias, Tier 3 Sistemático), los niveles de desempeño estructural (S-1 a S-5) y no estructural (N-A a N-D), los cuatro procedimientos de análisis (LSP, LDP, NSP, NDP) y los factores de confiabilidad γ para acciones frágiles.`,
-      link: `Articulación: En concreto reforzado, el Capítulo 10 adopta las formulaciones continuas calibradas de ACI 369.1M-17.`,
-      pdf: `Capitulos/ASCE41-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf`,
-      pdfLabel: `ASCE/SEI 41-17`
+      link: `Articulación: En concreto reforzado, el Capítulo 10 adopta las formulaciones continuas calibradas de ACI 369.1M-17.`
     },
     aci369: {
       tag: `ESPECÍFICO DE CONCRETO REFORZADO`,
       title: `ACI 369.1M-17 — Standard Requirements for Seismic Evaluation and Retrofit`,
       desc: `Establece ecuaciones continuas para los ángulos de rotación plástica a_CE, b_CE y c_CE en columnas y vigas en función de la carga axial, cuantía transversal y cortante, además de los rangos de rigidez efectiva compatibles con fibras (0.15 a 0.5 EcIg en muros) y muestreo de núcleos (CV > 20%).`,
-      link: `Articulación: Actúa como documento técnico base del Capítulo 10 de ASCE 41-17 para elementos de concreto.`,
-      pdf: `Capitulos/ACI%203691m-17-Seismic%20evaluation%20and%20retrofit%20concrete%20buildings.pdf`,
-      pdfLabel: `ACI 369.1M-17`
+      link: `Articulación: Actúa como documento técnico base del Capítulo 10 de ASCE 41-17 para elementos de concreto.`
     },
     aci562: {
       tag: `REPARACIÓN Y REHABILITACIÓN`,
       title: `ACI 562-19 — Code Requirements for Assessment, Repair, and Rehabilitation`,
       desc: `Regula el diagnóstico, compatibilidad de materiales de reparación y protección contra corrosión en estructuras de concreto existentes. Su Sección 4.3.3 ordena evaluar condiciones potencialmente peligrosas bajo BSE-1E (Prevención del Colapso en SDC D/E/F) remitiendo directamente a ASCE 41.`,
-      link: `Articulación: Integra la reparación de durabilidad y el refuerzo sísmico de estructuras con daño sustancial.`,
-      pdf: `Capitulos/ACI%20562-Repair%20St%20Concrete-190521.pdf`,
-      pdfLabel: `ACI 562-19`
+      link: `Articulación: Integra la reparación de durabilidad y el refuerzo sísmico de estructuras con daño sustancial.`
     },
     nsr10: {
       tag: `REGLAMENTO COLOMBIANO VIGENTE`,
       title: `NSR-10 — Capítulo A.10 (Edificaciones Existentes) y A.12 (Umbral de Daño)`,
       desc: `Define criterios obligatorios en Colombia para evaluación de vulnerabilidad, reforzamiento y actualización sísmica mediante factores φc (calidad diseño/construcción) y φe (estado de conservación), límites estrictos de deriva (1.0% en pórticos/muros; 0.5% en mampostería, Sec. A.6.4) y umbral de daño A.12.`,
-      link: `Articulación: Los métodos no lineales y criterios por desempeño de ASCE 41 complementan A.10 en proyectos complejos o Grupo IV.`,
-      pdf: `Capitulos/Titulo-A-NSR-10_Decrypted.PDF`,
-      pdfLabel: `NSR-10 · Título A`
+      link: `Articulación: Los métodos no lineales y criterios por desempeño de ASCE 41 complementan A.10 en proyectos complejos o Grupo IV.`
     },
     fema: {
       tag: `PRECEDENTES HISTÓRICOS Y TÉCNICAS`,
@@ -1977,20 +2138,10 @@
     const titleEl = document.getElementById(`norm-title`);
     const descEl = document.getElementById(`norm-desc`);
     const linkEl = document.getElementById(`norm-link`);
-    const pdfEl = document.getElementById(`norm-pdf`);
     if (tagEl) tagEl.textContent = d.tag;
     if (titleEl) titleEl.textContent = d.title;
     if (descEl) descEl.textContent = d.desc;
     if (linkEl) linkEl.textContent = d.link;
-    if (pdfEl) {
-      if (d.pdf) {
-        pdfEl.href = d.pdf;
-        pdfEl.textContent = `Abrir PDF de ${d.pdfLabel} ↗`;
-        pdfEl.hidden = false;
-      } else {
-        pdfEl.hidden = true;
-      }
-    }
   }
 
   /* ==================== SECCIÓN 02.1: PERFORMANCE OBJECTIVES ==================== */
@@ -2447,7 +2598,20 @@
             strong.textContent = cellText;
             td.appendChild(strong);
           } else {
-            td.textContent = cellText;
+            const standard = [``, `asce`, `aci369`, `aci562`, `nsr10`][idx];
+            if (standard) {
+              const link = document.createElement(`a`);
+              const page = normMatrixPage(standard, cellText, r);
+              link.className = `standard-reference`;
+              link.href = standardPdfUrl(standard, page);
+              link.target = `_blank`;
+              link.rel = `noopener noreferrer`;
+              link.textContent = cellText;
+              link.setAttribute(`aria-label`, `${cellText}; abrir PDF, página ${page}`);
+              td.appendChild(link);
+            } else {
+              td.textContent = cellText;
+            }
           }
           tr.appendChild(td);
         });
